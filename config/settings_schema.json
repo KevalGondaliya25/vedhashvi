@@ -1,0 +1,108 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Vedhashvi Natural",
+    "theme_version": "1.0.0",
+    "theme_author": "Vedhashvi Natural",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Brand & logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo (optional override)", "info": "The official Vedhashvi Natural logo is built into the theme (green on light backgrounds, white on the dark footer). Upload only to replace it." },
+      { "type": "image_picker", "id": "logo_light", "label": "Logo for dark backgrounds (optional override)", "info": "Defaults to the built-in white logo." },
+      { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 90, "max": 240, "step": 5, "unit": "px", "default": 150 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon (optional override)", "info": "Defaults to the built-in Vedhashvi tree icon." },
+      { "type": "text", "id": "brand_tagline", "label": "Brand tagline", "default": "Pure by Nature, Rooted in Tradition" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_primary", "label": "Primary (forest green)", "default": "#18552B" },
+      { "type": "color", "id": "color_primary_dark", "label": "Primary dark", "default": "#0F3A1C" },
+      { "type": "color", "id": "color_secondary", "label": "Secondary (cream)", "default": "#FCECD9" },
+      { "type": "color", "id": "color_accent", "label": "Accent (turmeric gold)", "default": "#D98E2B" },
+      { "type": "color", "id": "color_sale", "label": "Sale badge", "default": "#C2410C" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#1D2A21" },
+      { "type": "color", "id": "color_background", "label": "Page background", "default": "#FFFCF7" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select", "id": "heading_font", "label": "Heading font",
+        "options": [
+          { "value": "Fraunces", "label": "Fraunces (elegant serif)" },
+          { "value": "Playfair Display", "label": "Playfair Display" },
+          { "value": "Lora", "label": "Lora" },
+          { "value": "Poppins", "label": "Poppins (modern sans)" }
+        ],
+        "default": "Fraunces"
+      },
+      {
+        "type": "select", "id": "body_font", "label": "Body font",
+        "options": [
+          { "value": "DM Sans", "label": "DM Sans" },
+          { "value": "Inter", "label": "Inter" },
+          { "value": "Mulish", "label": "Mulish" },
+          { "value": "Poppins", "label": "Poppins" }
+        ],
+        "default": "DM Sans"
+      }
+    ]
+  },
+  {
+    "name": "Cart & shipping",
+    "settings": [
+      { "type": "select", "id": "cart_type", "label": "Cart type", "options": [ { "value": "drawer", "label": "Slide-out drawer" }, { "value": "page", "label": "Cart page" } ], "default": "drawer" },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (in store currency)", "default": 499, "info": "Shows a progress bar in the cart. Set 0 to hide." },
+      { "type": "text", "id": "cart_note_label", "label": "Cart note label", "default": "Add a note for delivery (optional)" },
+      { "type": "checkbox", "id": "show_cart_note", "label": "Show order note", "default": true }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      { "type": "checkbox", "id": "card_show_vendor", "label": "Show vendor", "default": false },
+      { "type": "checkbox", "id": "card_show_variant_select", "label": "Show size selector on card", "default": true },
+      { "type": "checkbox", "id": "card_show_secondary_image", "label": "Show second image on hover", "default": true },
+      { "type": "select", "id": "card_image_ratio", "label": "Image ratio", "options": [ { "value": "1", "label": "Square" }, { "value": "1.25", "label": "Portrait" } ], "default": "1" }
+    ]
+  },
+  {
+    "name": "Delivery promise",
+    "settings": [
+      { "type": "paragraph", "content": "Shown on every product page." },
+      { "type": "text", "id": "delivery_line_1", "label": "Line 1", "default": "Ahmedabad & Gandhinagar: order before 4 PM for same-day delivery" },
+      { "type": "text", "id": "delivery_line_2", "label": "Line 2", "default": "Rest of Gujarat: order before 12 PM for next-day delivery" },
+      { "type": "text", "id": "delivery_line_3", "label": "Line 3", "default": "Mumbai & Delhi: delivered in 2 days" },
+      { "type": "text", "id": "delivery_line_4", "label": "Line 4", "default": "Rest of India: delivered in 4–5 days" }
+    ]
+  },
+  {
+    "name": "Backend (wishlist & reviews)",
+    "settings": [
+      { "type": "paragraph", "content": "These features call the Vedhashvi API through the Shopify App Proxy. Install the custom app and set its App Proxy first (see the setup guide)." },
+      { "type": "text", "id": "api_proxy_path", "label": "App Proxy path", "default": "/apps/vedhashvi", "info": "Prefix + subpath configured in the app's App Proxy settings." },
+      { "type": "checkbox", "id": "enable_wishlist", "label": "Enable wishlist", "default": true },
+      { "type": "page", "id": "wishlist_page", "label": "Wishlist page", "info": "Create a page with the 'page.wishlist' template." },
+      { "type": "checkbox", "id": "enable_reviews", "label": "Enable product reviews", "default": true }
+    ]
+  },
+  {
+    "name": "Contact & social",
+    "settings": [
+      { "type": "text", "id": "contact_phone", "label": "Phone", "default": "+91 98765 43210" },
+      { "type": "text", "id": "contact_email", "label": "Email", "default": "hello@vedhashvinatural.com" },
+      { "type": "text", "id": "contact_whatsapp", "label": "WhatsApp number (digits with country code)", "default": "919876543210", "info": "Shows a floating WhatsApp order button. Leave empty to hide." },
+      { "type": "textarea", "id": "contact_address", "label": "Address", "default": "Vedhashvi Natural, Gandhinagar, Gujarat, India" },
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube" },
+      { "type": "url", "id": "social_x", "label": "X / Twitter" }
+    ]
+  }
+]

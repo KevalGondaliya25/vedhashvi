@@ -1,0 +1,13 @@
+{%- comment -%} Accepts: image, emoji, eyebrow, heading, button_label, link, bg, fg, attrs {%- endcomment -%}
+<a href="{{ link | default: '#' }}" class="tile" style="--tile-bg: {{ bg | default: '#FCECD9' }}; --tile-fg: {{ fg | default: '#18552B' }};" {{ attrs }}>
+  {%- if image != blank -%}
+    {{ image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400,600,900', sizes: '(min-width: 990px) 33vw, 100vw', class: 'tile__img', alt: heading }}
+  {%- else -%}
+    <span class="tile__emoji" aria-hidden="true">{{ emoji }}</span>
+  {%- endif -%}
+  <span class="tile__content">
+    {%- if eyebrow != blank -%}<span class="tile__eyebrow">{{ eyebrow }}</span>{%- endif -%}
+    <span class="tile__title">{{ heading }}</span>
+    <span class="tile__cta">{{ button_label | default: 'Shop now' }} {% render 'icon', name: 'arrow-right' %}</span>
+  </span>
+</a>

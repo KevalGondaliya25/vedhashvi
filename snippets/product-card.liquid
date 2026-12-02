@@ -1,0 +1,82 @@
+{%- comment -%}
+  Product card used on home, collection, search and recommendations.
+  Accepts: product (required), lazy (bool, default true)
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+  assign has_sale = false
+  if variant.compare_at_price > variant.price
+    assign has_sale = true
+    assign pct = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price
+  endif
+  assign second_media = product.media[1]
+-%}
+<article class="card{% unless product.available %} card--soldout{% endunless %}" data-product-card>
+  <div class="card__media">
+    <a href="{{ product.url | default: '#' }}" class="card__img-link" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 600 | image_tag: loading: loading, widths: '200,300,400,500,600', sizes: '(min-width: 1200px) 280px, (min-width: 750px) 33vw, 50vw', class: 'card__img', alt: product.featured_media.alt | default: product.title }}
+        {%- if settings.card_show_secondary_image and second_media -%}
+          {{ second_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200,300,400,500,600', sizes: '(min-width: 1200px) 280px, (min-width: 750px) 33vw, 50vw', class: 'card__img card__img--hover', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        <div class="card__placeholder">
+          {% render 'brand-mark' %}
+          <span>{{ product.type | default: 'Vedhashvi Natural' }}</span>
+        </div>
+      {%- endif -%}
+    </a>
+    {%- if settings.enable_wishlist -%}
+      <button type="button" class="wish-btn" data-wish="{{ product.id }}" data-handle="{{ product.handle }}" aria-pressed="false" aria-label="Add to wishlist">{% render 'icon', name: 'heart' %}</button>
+    {%- endif -%}
+    <div class="card__badges">
+      {%- if has_sale -%}<span class="badge badge--sale" data-card-badge>-{{ pct }}%</span>{%- endif -%}
+      {%- unless product.available -%}<span class="badge badge--muted">Sold out</span>{%- endunless -%}
+      {%- if product.tags contains 'bestseller' -%}<span class="badge badge--gold">Bestseller</span>{%- endif -%}
+    </div>
+  </div>
+
+  <div class="card__body">
+    {%- if settings.card_show_vendor -%}<p class="card__vendor">{{ product.vendor }}</p>{%- endif -%}
+    <h3 class="card__title"><a href="{{ product.url | default: '#' }}">{{ product.title | default: 'Product title' }}</a></h3>
+
+    {%- form 'product', product, class: 'card__form', data-product-form: '', novalidate: 'novalidate' -%}
+      {%- if settings.card_show_variant_select and product.has_only_default_variant == false -%}
+        <label class="visually-hidden" for="CardVariant-{{ section.id }}-{{ product.id }}">Size</label>
+        <div class="select select--sm">
+          <select name="id" id="CardVariant-{{ section.id }}-{{ product.id }}" data-card-variant>
+            {%- for v in product.variants -%}
+              <option value="{{ v.id }}"
+                data-price="{{ v.price | money | escape }}"
+                data-compare="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | escape }}{% endif %}"
+                data-pct="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price }}{% endif %}"
+                data-available="{{ v.available }}"
+                {% if v.id == variant.id %}selected{% endif %}
+                {% unless v.available %}disabled{% endunless %}>
+                {{ v.title }}{% unless v.available %} – Sold out{% endunless %}
+              </option>
+            {%- endfor -%}
+          </select>
+          {% render 'icon', name: 'chevron-down' %}
+        </div>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        {%- unless product.has_only_default_variant -%}
+          <p class="card__size">{{ variant.title }}</p>
+        {%- endunless -%}
+      {%- endif -%}
+
+      <div class="card__foot">
+        {% render 'price', variant: variant %}
+        <button type="submit" name="add" class="btn btn--sm btn--primary card__add" {% unless variant.available %}disabled{% endunless %} data-add-btn>
+          <span data-add-label>{% if variant.available %}Add{% else %}Sold out{% endif %}</span>
+          {% render 'icon', name: 'plus' %}
+        </button>
+      </div>
+    {%- endform -%}
+  </div>
+</article>

@@ -1,0 +1,50 @@
+<section class="section">
+  <div class="container auth">
+    <div class="auth__box card-box">
+      <a href="{{ routes.root_url }}" class="auth__logo" aria-label="{{ shop.name }}">{% render 'logo', width: 150 %}</a>
+      <h1 class="auth__title">Create your account</h1>
+      <p class="auth__sub">Join the Vedhashvi family for offers, your wishlist and faster checkout.</p>
+      {%- form 'create_customer', novalidate: 'novalidate', data-register-form: '' -%}
+        {%- if form.errors -%}<div class="form-msg form-msg--err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label class="field"><span>Full name *</span>
+          <input type="text" name="full_name" autocomplete="name" required maxlength="120" data-full-name value="{{ form.first_name }}{% if form.last_name != blank %} {{ form.last_name }}{% endif %}">
+        </label>
+        <input type="hidden" name="customer[first_name]" data-first-name value="{{ form.first_name }}">
+        <input type="hidden" name="customer[last_name]" data-last-name value="{{ form.last_name }}">
+        <label class="field"><span>Email *</span><input type="email" name="customer[email]" autocomplete="email" required value="{{ form.email }}"></label>
+        <label class="field"><span>Password *</span>
+          <input type="password" name="customer[password]" autocomplete="new-password" required minlength="8" data-password aria-describedby="PwHint">
+          <small id="PwHint" class="field__hint">At least 8 characters, with a letter and a number.</small>
+        </label>
+        <label class="field"><span>Confirm password *</span><input type="password" autocomplete="new-password" required data-password-confirm></label>
+        <label class="check"><input type="checkbox" name="customer[accepts_marketing]" checked><span class="check__box">{% render 'icon', name: 'check' %}</span><span>Send me offers and recipes</span></label>
+        <p class="form-msg form-msg--err" data-register-msg hidden role="alert"></p>
+        <button type="submit" class="btn btn--primary btn--block btn--lg">Create account</button>
+        <p class="auth__fine">We'll email you to confirm your address. Passwords are stored securely by Shopify — never by us.</p>
+      {%- endform -%}
+      <p class="auth__alt">Already have an account? <a href="{{ routes.account_login_url }}">Log in</a></p>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var f = document.querySelector('[data-register-form]');
+    if (!f) return;
+    f.addEventListener('submit', function (e) {
+      var msg = f.querySelector('[data-register-msg]');
+      var name = f.querySelector('[data-full-name]').value.trim().replace(/\s+/g, ' ');
+      var pw = f.querySelector('[data-password]').value;
+      var pw2 = f.querySelector('[data-password-confirm]').value;
+      var email = f.querySelector('[name="customer[email]"]').value.trim();
+      var err = '';
+      if (name.length < 2) err = 'Please enter your full name.';
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = 'Please enter a valid email address.';
+      else if (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw)) err = 'Password must be at least 8 characters and include a letter and a number.';
+      else if (pw !== pw2) err = 'Passwords do not match.';
+      if (err) { e.preventDefault(); msg.textContent = err; msg.hidden = false; return; }
+      var parts = name.split(' ');
+      f.querySelector('[data-first-name]').value = parts.shift();
+      f.querySelector('[data-last-name]').value = parts.join(' ');
+    });
+  })();
+</script>

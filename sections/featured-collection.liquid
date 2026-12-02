@@ -1,0 +1,37 @@
+{%- assign c = section.settings.collection -%}
+<section class="section{% if section.settings.tinted %} section--tint{% endif %}">
+  <div class="container">
+    {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, link: c.url, link_label: 'View all' %}
+    <div class="scroller" data-scroller>
+      {%- if section.settings.layout == 'carousel' -%}
+        <button type="button" class="scroller__btn scroller__btn--prev" aria-label="Scroll left" data-scroll-prev>{% render 'icon', name: 'chevron-left' %}</button>
+        <button type="button" class="scroller__btn scroller__btn--next" aria-label="Scroll right" data-scroll-next>{% render 'icon', name: 'chevron-right' %}</button>
+      {%- endif -%}
+      <div class="grid grid--products{% if section.settings.layout == 'carousel' %} grid--scroll{% endif %}" data-scroll-track>
+        {%- if c != blank and c.products_count > 0 -%}
+          {%- for product in c.products limit: section.settings.limit -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..5) -%}{% render 'product-card-placeholder', index: i %}{%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Just in" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Fresh choices waiting for you" },
+    { "type": "text", "id": "text", "label": "Subheading" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 4, "max": 20, "step": 1, "default": 10 },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [ { "value": "grid", "label": "Grid" }, { "value": "carousel", "label": "Carousel" } ], "default": "carousel" },
+    { "type": "checkbox", "id": "tinted", "label": "Tinted background", "default": false }
+  ],
+  "presets": [ { "name": "Featured collection" } ]
+}
+{% endschema %}

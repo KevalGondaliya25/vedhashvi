@@ -1,0 +1,19 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand": { "type": "brand", "settings": { "text": "<p>Pure, natural and traditionally made food — sourced directly from Indian farmers and delivered fresh to your home.</p>" } },
+        "quick": { "type": "links", "settings": { "heading": "Quick links", "menu": "footer" } },
+        "customer": { "type": "links", "settings": { "heading": "Customer care", "menu": "customer-care" } },
+        "contact": { "type": "contact", "settings": { "heading": "Get in touch" } },
+        "news": { "type": "newsletter", "settings": { "heading": "Join the Vedhashvi family", "text": "Sign up and get 10% off your first order, plus seasonal recipes and offers." } }
+      },
+      "block_order": ["brand", "quick", "customer", "contact", "news"],
+      "settings": { "tags": "Fresh, Organic, Healthy, Local, Sustainable, Chemical-free, Farm-to-home, Ethical" }
+    }
+  },
+  "order": ["footer"]
+}

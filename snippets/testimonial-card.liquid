@@ -1,0 +1,10 @@
+{%- comment -%} Accepts: stars, text, name, location, attrs {%- endcomment -%}
+<figure class="review" {{ attrs }}>
+  <span class="review__quote">{% render 'icon', name: 'quote' %}</span>
+  {% render 'stars', rating: stars %}
+  <blockquote>{{ text | escape | newline_to_br }}</blockquote>
+  <figcaption>
+    <span class="review__avatar">{{ name | slice: 0 }}</span>
+    <span><strong>{{ name }}</strong><small>{{ location }}</small></span>
+  </figcaption>
+</figure>

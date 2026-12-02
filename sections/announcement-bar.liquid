@@ -1,0 +1,58 @@
+{%- liquid
+  assign site = shop.metaobjects.vn_site_settings['main']
+  assign c_phone = site.phone.value | default: settings.contact_phone
+-%}
+<div class="announcement" style="--ann-bg: {{ section.settings.bg }}; --ann-fg: {{ section.settings.fg }};">
+  <div class="container announcement__inner">
+    <div class="announcement__left">
+      {%- if c_phone != blank -%}
+        <a href="tel:{{ c_phone | remove: ' ' }}">{% render 'icon', name: 'phone' %} {{ c_phone }}</a>
+      {%- endif -%}
+    </div>
+    <div class="announcement__track" data-announcement>
+      {%- assign mo_msgs = site.announcement_messages.value -%}
+      {%- if section.settings.source != 'blocks' and mo_msgs.size > 0 -%}
+        {%- for m in mo_msgs -%}
+          <p class="announcement__msg{% if forloop.first %} is-active{% endif %}">{{ m }}</p>
+        {%- endfor -%}
+      {%- else -%}
+      {%- for block in section.blocks -%}
+        <p class="announcement__msg{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}{{ block.settings.text }}{%- endif -%}
+        </p>
+      {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <div class="announcement__right">
+      {%- if section.settings.right_link != blank -%}
+        <a href="{{ section.settings.right_link }}">{{ section.settings.right_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "section-announcement",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Messages source", "options": [ { "value": "auto", "label": "Site settings metaobject if filled, else blocks" }, { "value": "blocks", "label": "Blocks below only" } ], "default": "auto" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#0F3A1C" },
+    { "type": "color", "id": "fg", "label": "Text", "default": "#FCECD9" },
+    { "type": "text", "id": "right_label", "label": "Right link label", "default": "Track order" },
+    { "type": "url", "id": "right_link", "label": "Right link" }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping on orders above ₹499" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Announcement bar", "blocks": [ { "type": "message" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,27 @@
+<article class="article">
+  <div class="page-banner page-banner--sm">
+    <div class="container container--narrow page-banner__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> {% render 'icon', name: 'chevron-right' %} <a href="{{ blog.url }}">{{ blog.title }}</a></nav>
+      <h1 class="page-banner__title">{{ article.title }}</h1>
+      <p class="article__meta">{{ article.published_at | date: '%B %d, %Y' }}{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
+    </div>
+  </div>
+  {%- if article.image -%}
+    <div class="container container--narrow article__hero">
+      {{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '600,900,1200,1400', sizes: '(min-width: 900px) 860px, 100vw', alt: article.title }}
+    </div>
+  {%- endif -%}
+  <div class="section section--top-sm">
+    <div class="container container--narrow rte rte--lg">{{ article.content }}</div>
+    <div class="container container--narrow article__foot">
+      {%- if article.tags.size > 0 -%}
+        <div class="chips chips--left">{%- for tag in article.tags -%}<a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="chip chip--sm">{{ tag }}</a>{%- endfor -%}</div>
+      {%- endif -%}
+      <a href="{{ blog.url }}" class="link-arrow">{% render 'icon', name: 'chevron-left' %} Back to {{ blog.title }}</a>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Blog post" }
+{% endschema %}

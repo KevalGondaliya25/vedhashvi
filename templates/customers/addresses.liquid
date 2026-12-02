@@ -1,0 +1,35 @@
+<section class="section">
+  <div class="container container--narrow">
+    <a href="{{ routes.account_url }}" class="link-arrow">{% render 'icon', name: 'chevron-left' %} Back to account</a>
+    <h1 class="s-head__title">Your addresses</h1>
+    {%- paginate customer.addresses by 10 -%}
+      <div class="address-list">
+        {%- for address in customer.addresses -%}
+          <div class="card-box">
+            {%- if address == customer.default_address -%}<span class="badge badge--gold">Default</span>{%- endif -%}
+            <p>{{ address | format_address }}</p>
+            <details>
+              <summary class="btn btn--outline btn--sm">Edit</summary>
+              {%- form 'customer_address', address -%}
+                {% render 'address-fields', form: form, id: address.id %}
+                <button type="submit" class="btn btn--primary">Save</button>
+              {%- endform -%}
+            </details>
+            <form class="address-delete" method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="link-clear" onclick="return confirm('Delete this address?')">Delete</button>
+            </form>
+          </div>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+    <details class="card-box" {% if customer.addresses_count == 0 %}open{% endif %}>
+      <summary class="btn btn--primary">Add a new address</summary>
+      {%- form 'customer_address', customer.new_address -%}
+        {% render 'address-fields', form: form, id: 'new' %}
+        <button type="submit" class="btn btn--primary">Add address</button>
+      {%- endform -%}
+    </details>
+  </div>
+</section>

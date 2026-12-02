@@ -1,0 +1,71 @@
+{%- if settings.enable_reviews -%}
+<section class="section" id="reviews" data-reviews data-product-id="{{ product.id }}">
+  <div class="container reviews-block">
+    <div class="reviews-block__side">
+      {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading %}
+      <div data-reviews-summary>
+        {%- comment -%} Server-rendered from the rating metafield (kept in sync by the API) so stars show before JS loads. {%- endcomment -%}
+        {%- assign rv = product.metafields.reviews.rating.value -%}
+        {%- if rv != blank and product.metafields.reviews.rating_count.value > 0 -%}
+          <div class="rating-big">
+            <span class="rating-big__num">{{ rv.rating | round: 1 }}</span>
+            <div>{% render 'stars', rating: rv.rating %}<p class="rating-big__count">Based on {{ product.metafields.reviews.rating_count.value }} reviews</p></div>
+          </div>
+        {%- else -%}
+          <div class="skeleton skeleton--block"></div>
+        {%- endif -%}
+      </div>
+
+      <div class="reviews-block__write">
+        {%- if customer -%}
+          <details class="review-form-wrap">
+            <summary class="btn btn--outline btn--block">Write a review</summary>
+            <form class="review-form" data-review-form novalidate>
+              <fieldset class="star-input">
+                <legend>Your rating *</legend>
+                {%- for i in (1..5) reversed -%}
+                  <input type="radio" id="rv-{{ section.id }}-{{ i }}" name="rating" value="{{ i }}">
+                  <label for="rv-{{ section.id }}-{{ i }}" title="{{ i }} star{% if i > 1 %}s{% endif %}">{% render 'icon', name: 'star' %}<span class="visually-hidden">{{ i }} stars</span></label>
+                {%- endfor -%}
+              </fieldset>
+              <label class="field"><span>Title</span><input type="text" name="title" maxlength="120" placeholder="Sum it up in a few words"></label>
+              <label class="field"><span>Your review *</span><textarea name="body" rows="4" minlength="10" maxlength="3000" required placeholder="How was the taste, quality and freshness?"></textarea></label>
+              <p class="form-msg" data-review-msg hidden role="alert"></p>
+              <button type="submit" class="btn btn--primary btn--block">Submit review</button>
+              <p class="review-form__note">Reviews are published under "{{ customer.first_name | default: 'Customer' }} {{ customer.last_name | slice: 0 }}." after a quick check.</p>
+            </form>
+          </details>
+        {%- else -%}
+          <a class="btn btn--outline btn--block" href="{{ routes.account_login_url }}?return_url={{ request.path | url_encode }}%23reviews">Log in to write a review</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="reviews-block__main">
+      <div class="reviews-block__toolbar">
+        <label class="toolbar__sort"><span>Sort by</span>
+          <span class="select select--sm">
+            <select data-reviews-sort>
+              <option value="newest">Newest</option>
+              <option value="highest">Highest rated</option>
+              <option value="lowest">Lowest rated</option>
+            </select>{% render 'icon', name: 'chevron-down' %}
+          </span>
+        </label>
+      </div>
+      <div class="reviews-list" data-reviews-list aria-live="polite"></div>
+      <button type="button" class="btn btn--outline" data-reviews-more hidden>Load more reviews</button>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What customers say" }
+  ]
+}
+{% endschema %}

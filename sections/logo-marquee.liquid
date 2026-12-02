@@ -1,0 +1,32 @@
+<section class="section section--tight">
+  <div class="container">
+    {% render 'section-heading', heading: section.settings.heading, align: 'center' %}
+  </div>
+  <div class="marquee" style="--marquee-speed: {{ section.settings.speed }}s;">
+    <div class="marquee__track">
+      {%- for i in (1..2) -%}
+        {%- for block in section.blocks -%}
+          <span class="marquee__item" {% if i == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}>
+            {%- if block.settings.logo != blank -%}
+              {{ block.settings.logo | image_url: width: 300 | image_tag: loading: 'lazy', alt: block.settings.name, height: 48 }}
+            {%- else -%}
+              {% render 'icon', name: 'leaf' %} {{ block.settings.name }}
+            {%- endif -%}
+          </span>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Logo / text marquee",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our promise in every pack" },
+    { "type": "range", "id": "speed", "label": "Speed (seconds per loop)", "min": 10, "max": 80, "step": 5, "default": 35 }
+  ],
+  "blocks": [ { "type": "logo", "name": "Logo or text", "settings": [ { "type": "image_picker", "id": "logo", "label": "Logo" }, { "type": "text", "id": "name", "label": "Text", "default": "No preservatives" } ] } ],
+  "presets": [ { "name": "Logo / text marquee", "blocks": [ { "type": "logo" }, { "type": "logo" }, { "type": "logo" } ] } ]
+}
+{% endschema %}

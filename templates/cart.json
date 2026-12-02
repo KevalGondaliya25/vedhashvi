@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-cart", "settings": {} },
+    "suggest": { "type": "featured-collection", "settings": { "collection": "signature", "eyebrow": "Don't miss", "heading": "Customers also bought", "text": "", "limit": 10, "layout": "carousel", "tinted": false } }
+  },
+  "order": ["main", "suggest"]
+}

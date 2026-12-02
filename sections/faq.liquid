@@ -1,0 +1,52 @@
+{%- liquid
+  assign type = 'vn_faq'
+  assign use_mo = false
+  if section.settings.source != 'blocks' and shop.metaobjects[type].values.size > 0
+    assign use_mo = true
+    capture h
+      render 'mo-order', type: type
+    endcapture
+    assign handles = h | strip | split: ','
+  endif
+-%}
+<section class="section">
+  <div class="container container--narrow">
+    {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, align: 'center' %}
+    <div class="accordion">
+      {%- if use_mo -%}
+        {%- for hd in handles -%}
+          {%- assign e = shop.metaobjects[type][hd] -%}
+          <details class="accordion__item"{% if forloop.first %} open{% endif %}>
+            <summary>{{ e.question.value }} {% render 'icon', name: 'plus' %}</summary>
+            <div class="rte"><p>{{ e.answer.value | escape | newline_to_br }}</p></div>
+          </details>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <details class="accordion__item" {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}>
+            <summary>{{ block.settings.question }} {% render 'icon', name: 'plus' %}</summary>
+            <div class="rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Content source", "options": [ { "value": "auto", "label": "Metaobjects if available, else blocks" }, { "value": "blocks", "label": "Blocks below only" } ], "default": "auto", "info": "Manage entries in Shopify Admin → Content → Metaobjects → FAQ." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Questions?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" }
+  ],
+  "blocks": [
+    { "type": "faq", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Do you deliver across India?" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes. We offer same-day delivery in Ahmedabad and Gandhinagar and ship pan-India within 4–5 days.</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "FAQ", "blocks": [ { "type": "faq" } ] } ]
+}
+{% endschema %}

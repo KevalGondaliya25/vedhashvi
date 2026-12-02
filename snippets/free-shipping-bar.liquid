@@ -1,0 +1,20 @@
+{%- assign threshold = settings.free_shipping_threshold | default: 0 | times: 100 -%}
+{%- if threshold > 0 -%}
+  {%- liquid
+    assign remaining = threshold | minus: cart.total_price
+    assign pct = cart.total_price | times: 100 | divided_by: threshold
+    if pct > 100
+      assign pct = 100
+    endif
+  -%}
+  <div class="ship-bar">
+    <p class="ship-bar__text">
+      {%- if remaining > 0 -%}
+        {% render 'icon', name: 'truck' %} Add <strong>{{ remaining | money }}</strong> more for <strong>FREE delivery</strong>
+      {%- else -%}
+        {% render 'icon', name: 'check' %} Yay! You've unlocked <strong>FREE delivery</strong>
+      {%- endif -%}
+    </p>
+    <div class="ship-bar__track"><span style="width: {{ pct }}%"></span></div>
+  </div>
+{%- endif -%}

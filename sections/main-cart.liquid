@@ -1,0 +1,82 @@
+<div class="page-banner page-banner--sm">
+  <div class="container page-banner__inner">
+    <h1 class="page-banner__title">Your cart</h1>
+  </div>
+</div>
+<section class="section section--top-sm">
+  <div class="container">
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-page" id="CartPageForm">
+        <div class="cart-page__items">
+          {% render 'free-shipping-bar' %}
+          <table class="cart-table">
+            <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th><span class="visually-hidden">Remove</span></th></tr></thead>
+            <tbody>
+              {%- for item in cart.items -%}
+                <tr>
+                  <td>
+                    <div class="cart-table__product">
+                      <a href="{{ item.url }}" class="cart-line__img">
+                        {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.product.title }}{%- else -%}<span class="cart-line__ph">{% render 'icon', name: 'leaf' %}</span>{%- endif -%}
+                      </a>
+                      <div>
+                        <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>
+                        {%- unless item.product.has_only_default_variant -%}<p class="cart-line__variant">{{ item.variant.title }}</p>{%- endunless -%}
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Price">{{ item.final_price | money }}</td>
+                  <td data-label="Quantity">
+                    <div class="qty qty--sm">
+                      <button type="button" aria-label="Decrease" data-qty-step="-1">{% render 'icon', name: 'minus' %}</button>
+                      <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity for {{ item.product.title }}" data-qty data-autosubmit>
+                      <button type="button" aria-label="Increase" data-qty-step="1">{% render 'icon', name: 'plus' %}</button>
+                    </div>
+                  </td>
+                  <td data-label="Total"><strong>{{ item.final_line_price | money }}</strong></td>
+                  <td><a href="{{ item.url_to_remove }}" class="cart-line__remove" aria-label="Remove {{ item.product.title }}">{% render 'icon', name: 'trash' %}</a></td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+          <a href="{{ routes.all_products_collection_url }}" class="link-arrow">{% render 'icon', name: 'chevron-left' %} Continue shopping</a>
+        </div>
+
+        <aside class="cart-page__summary">
+          <h2 class="cart-page__sum-title">Order summary</h2>
+          {%- if settings.show_cart_note -%}
+            <label class="field">
+              <span>{{ settings.cart_note_label }}</span>
+              <textarea name="note" rows="3">{{ cart.note }}</textarea>
+            </label>
+          {%- endif -%}
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="cart-total cart-total--disc"><span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>
+          {%- endfor -%}
+          <div class="cart-total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+          <p class="cart-tax">Inclusive of all taxes. Shipping &amp; discount codes calculated at checkout.</p>
+          <button type="submit" name="checkout" class="btn btn--primary btn--block btn--lg">Secure checkout {% render 'icon', name: 'arrow-right' %}</button>
+          <noscript><button type="submit" name="update" class="btn btn--outline btn--block">Update cart</button></noscript>
+          {%- if additional_checkout_buttons -%}
+            <div class="cart-page__extra">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+          <ul class="pdp__trust pdp__trust--col">
+            <li>{% render 'icon', name: 'shield' %}<span>100% secure payments</span></li>
+            <li>{% render 'icon', name: 'truck' %}<span>Free shipping above ₹{{ settings.free_shipping_threshold }}</span></li>
+          </ul>
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="empty-state">
+        {% render 'icon', name: 'cart' %}
+        <p class="empty-state__title">Your cart is empty</p>
+        <p>Fill it with pure, farm-fresh goodness.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Start shopping</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-wishlist", "settings": { "heading": "My wishlist" } },
+    "suggest": { "type": "featured-collection", "settings": { "collection": "signature", "eyebrow": "You may also like", "heading": "Our bestsellers", "text": "", "limit": 10, "layout": "carousel", "tinted": true } }
+  },
+  "order": ["main", "suggest"]
+}

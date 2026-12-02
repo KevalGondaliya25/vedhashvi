@@ -1,0 +1,64 @@
+{%- comment -%} Accepts: results (collection or search), sort_by, url {%- endcomment -%}
+<form class="facets" data-facets-form>
+  {%- if results.terms -%}<input type="hidden" name="q" value="{{ results.terms | escape }}"><input type="hidden" name="type" value="product">{%- endif -%}
+  <input type="hidden" name="sort_by" value="{{ sort_by }}">
+  {%- for filter in results.filters -%}
+    <details class="facet" open>
+      <summary>{{ filter.label }} {% render 'icon', name: 'chevron-down' %}</summary>
+      <div class="facet__body">
+        {%- case filter.type -%}
+          {%- when 'list' or 'boolean' -%}
+            <ul class="facet__list">
+              {%- for value in filter.values -%}
+                <li>
+                  <label class="check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                    <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                    <span class="check__box">{% render 'icon', name: 'check' %}</span>
+                    <span>{{ value.label }}</span>
+                    <span class="check__count">({{ value.count }})</span>
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- when 'price_range' -%}
+            <div class="facet__price">
+              <label><span>₹ Min</span>
+                <input type="number" name="{{ filter.min_value.param_name }}" {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %} placeholder="0" min="0">
+              </label>
+              <label><span>₹ Max</span>
+                <input type="number" name="{{ filter.max_value.param_name }}" {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %} placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}" min="0">
+              </label>
+            </div>
+        {%- endcase -%}
+      </div>
+    </details>
+  {%- endfor -%}
+  <noscript><button type="submit" class="btn btn--primary btn--sm">Apply</button></noscript>
+</form>
+
+{%- liquid
+  assign active_count = 0
+  for filter in results.filters
+    assign active_count = active_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+{%- if active_count > 0 -%}
+  <div class="active-filters">
+    {%- for filter in results.filters -%}
+      {%- for v in filter.active_values -%}
+        <a href="{{ v.url_to_remove }}" class="chip chip--sm is-active">{{ v.label }} {% render 'icon', name: 'close' %}</a>
+      {%- endfor -%}
+      {%- if filter.type == 'price_range' -%}
+        {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+          <a href="{{ filter.url_to_remove }}" class="chip chip--sm is-active">Price {% render 'icon', name: 'close' %}</a>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <a href="{{ url }}?sort_by={{ sort_by }}{% if results.terms %}&q={{ results.terms | url_encode }}&type=product{% endif %}" class="link-clear">Clear all</a>
+  </div>
+{%- endif -%}

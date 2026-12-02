@@ -1,0 +1,35 @@
+{%- assign b = section.settings.blog -%}
+<section class="section">
+  <div class="container">
+    {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, link: b.url, link_label: 'Explore blogs' %}
+    <div class="grid grid--3">
+      {%- if b != blank and b.articles_count > 0 -%}
+        {%- for article in b.articles limit: section.settings.limit -%}
+          {% render 'article-card', article: article %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign samples = 'Why Bilona A2 ghee is different|Cold-pressed vs refined oils: what changes|A visit to our partner farms in Dang' | split: '|' -%}
+        {%- for s in samples -%}
+          <article class="post">
+            <div class="post__media post__media--ph">{% render 'icon', name: 'sprout' %}</div>
+            <div class="post__body"><span class="post__date">Sample post</span><h3 class="post__title">{{ s }}</h3><p class="post__excerpt">Select a blog in the theme editor to show your latest articles here.</p></div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": [
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Learn, grow & live natural" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "News & blog" },
+    { "type": "text", "id": "text", "label": "Subheading" },
+    { "type": "range", "id": "limit", "label": "Posts", "min": 3, "max": 9, "step": 3, "default": 3 }
+  ],
+  "presets": [ { "name": "Blog posts" } ]
+}
+{% endschema %}

@@ -1,0 +1,110 @@
+<div class="drawer drawer--right" id="CartDrawer" aria-hidden="true" data-drawer data-cart-drawer>
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Your cart">
+    <div data-cart-drawer-inner class="cart-drawer" data-item-count="{{ cart.item_count }}">
+      <div class="drawer__head">
+        <span class="drawer__title">Your cart <span class="drawer__count">({{ cart.item_count }})</span></span>
+        <button class="header__icon" type="button" aria-label="Close cart" data-drawer-close>{% render 'icon', name: 'close' %}</button>
+      </div>
+
+      {%- if cart.item_count > 0 -%}
+        {% render 'free-shipping-bar' %}
+        <div class="drawer__body">
+          <ul class="cart-lines">
+            {%- for item in cart.items -%}
+              <li class="cart-line" data-line="{{ forloop.index }}">
+                <a href="{{ item.url }}" class="cart-line__img">
+                  {%- if item.image -%}
+                    {{ item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: item.product.title }}
+                  {%- else -%}
+                    <span class="cart-line__ph">{% render 'icon', name: 'leaf' %}</span>
+                  {%- endif -%}
+                </a>
+                <div class="cart-line__info">
+                  <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}<p class="cart-line__variant">{{ item.variant.title }}</p>{%- endunless -%}
+                  {%- for discount in item.line_level_discount_allocations -%}
+                    <p class="cart-line__disc">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</p>
+                  {%- endfor -%}
+                  <div class="cart-line__row">
+                    <div class="qty qty--sm">
+                      <button type="button" aria-label="Decrease" data-qty-change="{{ item.quantity | minus: 1 }}">{% render 'icon', name: 'minus' %}</button>
+                      <input type="number" min="0" value="{{ item.quantity }}" aria-label="Quantity" data-qty-input>
+                      <button type="button" aria-label="Increase" data-qty-change="{{ item.quantity | plus: 1 }}">{% render 'icon', name: 'plus' %}</button>
+                    </div>
+                    <div class="cart-line__price">
+                      {%- if item.original_line_price != item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+                      <strong>{{ item.final_line_price | money }}</strong>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="cart-line__remove" aria-label="Remove {{ item.product.title }}" data-qty-change="0">{% render 'icon', name: 'trash' %}</button>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if section.settings.upsell_collection != blank and section.settings.upsell_collection.products_count > 0 -%}
+            <div class="cart-upsell">
+              <p class="cart-upsell__title">{{ section.settings.upsell_heading }}</p>
+              <div class="cart-upsell__list">
+                {%- assign cart_ids = cart.items | map: 'product_id' | join: ',' | prepend: ',' | append: ',' -%}
+                {%- for p in section.settings.upsell_collection.products limit: 8 -%}
+                  {%- assign pid = p.id | prepend: ',' | append: ',' -%}
+                  {%- unless cart_ids contains pid -%}
+                    {%- if p.available -%}
+                      <div class="upsell">
+                        <a href="{{ p.url }}" class="upsell__img">
+                          {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: p.title }}{%- else -%}{% render 'icon', name: 'leaf' %}{%- endif -%}
+                        </a>
+                        <div class="upsell__info">
+                          <a href="{{ p.url }}">{{ p.title }}</a>
+                          <span>{{ p.price | money }}</span>
+                        </div>
+                        <button type="button" class="btn btn--xs btn--outline" data-quick-add="{{ p.selected_or_first_available_variant.id }}">Add</button>
+                      </div>
+                    {%- endif -%}
+                  {%- endunless -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="drawer__foot">
+          {%- if settings.show_cart_note -%}
+            <details class="cart-note">
+              <summary>{{ settings.cart_note_label }}</summary>
+              <textarea name="note" rows="2" data-cart-note placeholder="E.g. deliver after 5 PM">{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="cart-total cart-total--disc"><span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>
+          {%- endfor -%}
+          <div class="cart-total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+          <p class="cart-tax">Inclusive of all taxes. Shipping calculated at checkout.</p>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="btn btn--primary btn--block btn--lg">Secure checkout {% render 'icon', name: 'arrow-right' %}</button>
+          </form>
+          <a href="{{ routes.cart_url }}" class="cart-viewlink">View full cart</a>
+        </div>
+      {%- else -%}
+        <div class="drawer__body cart-empty">
+          <div class="cart-empty__icon">{% render 'icon', name: 'cart' %}</div>
+          <p class="cart-empty__title">Your cart is empty</p>
+          <p>Fill it with pure, farm-fresh goodness.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Start shopping</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "collection", "id": "upsell_collection", "label": "Upsell collection" },
+    { "type": "text", "id": "upsell_heading", "label": "Upsell heading", "default": "Goes well with your order" }
+  ]
+}
+{% endschema %}

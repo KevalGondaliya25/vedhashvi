@@ -1,0 +1,88 @@
+{%- liquid
+  assign type = 'vn_hero_banner'
+  assign use_mo = false
+  if section.settings.source != 'blocks' and shop.metaobjects[type].values.size > 0
+    assign use_mo = true
+  endif
+  if use_mo
+    capture h
+      render 'mo-order', type: type
+    endcapture
+    assign handles = h | strip | split: ','
+    assign slide_count = handles.size
+  else
+    assign slide_count = section.blocks.size
+  endif
+-%}
+<section class="hero" data-slider data-autoplay="{{ section.settings.autoplay_speed }}" data-source="{% if use_mo %}metaobjects{% else %}blocks{% endif %}">
+  <div class="hero__track" data-slider-track>
+    {%- if use_mo -%}
+      {%- comment -%} Content managed in Shopify Admin → Content → Metaobjects → Hero banner {%- endcomment -%}
+      {%- for hd in handles -%}
+        {%- assign e = shop.metaobjects[type][hd] -%}
+        {%- assign text_html = e.text.value | newline_to_br | prepend: '<p>' | append: '</p>' -%}
+        {%- if e.text.value == blank -%}{%- assign text_html = '' -%}{%- endif -%}
+        {% render 'hero-slide',
+          image: e.image.value, image_mobile: e.mobile_image.value, overlay: true,
+          bg: e.background_color.value, text_color: '#FFFFFF', align: 'left',
+          eyebrow: e.eyebrow.value, heading: e.heading.value, text: text_html, badge: e.badge.value,
+          button_label: e.button_label.value, button_link: e.button_link.value,
+          first: forloop.first
+        %}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        {% render 'hero-slide',
+          image: block.settings.image, image_mobile: block.settings.image_mobile, overlay: block.settings.overlay,
+          bg: block.settings.bg, text_color: block.settings.text_color, align: block.settings.align,
+          eyebrow: block.settings.eyebrow, heading: block.settings.heading, text: block.settings.text, badge: block.settings.badge,
+          button_label: block.settings.button_label, button_link: block.settings.button_link,
+          button2_label: block.settings.button2_label, button2_link: block.settings.button2_link,
+          first: forloop.first, attrs: block.shopify_attributes
+        %}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+  {%- if slide_count > 1 -%}
+    <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Previous slide" data-slider-prev>{% render 'icon', name: 'chevron-left' %}</button>
+    <button class="hero__arrow hero__arrow--next" type="button" aria-label="Next slide" data-slider-next>{% render 'icon', name: 'chevron-right' %}</button>
+    <div class="hero__dots" data-slider-dots>
+      {%- for i in (1..slide_count) -%}<button type="button" class="{% if forloop.first %}is-active{% endif %}" aria-label="Go to slide {{ i }}"></button>{%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero slider",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Content source", "options": [ { "value": "auto", "label": "Metaobjects if available, else blocks" }, { "value": "blocks", "label": "Blocks below only" } ], "default": "auto", "info": "Manage slides in Shopify Admin → Content → Metaobjects → Hero banner." },
+    { "type": "range", "id": "autoplay_speed", "label": "Autoplay (seconds, 0 = off)", "min": 0, "max": 10, "step": 1, "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (1920 x 720 recommended)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (800 x 1000)" },
+        { "type": "checkbox", "id": "overlay", "label": "Darken image for readability", "default": true },
+        { "type": "color", "id": "bg", "label": "Background (when no image)", "default": "#18552B" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#FFFFFF" },
+        { "type": "select", "id": "align", "label": "Text alignment", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" } ], "default": "left" },
+        { "type": "text", "id": "eyebrow", "label": "Small label", "default": "100% Natural · Farm to Home" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Pure food, the way nature intended" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Bilona A2 ghee, cold-pressed oils, unpolished dals and chemical-free spices — straight from Indian farms.</p>" },
+        { "type": "text", "id": "badge", "label": "Round badge text (when no image)", "default": "Since 2014" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "text", "id": "button2_label", "label": "Second button label", "default": "Our story" },
+        { "type": "url", "id": "button2_link", "label": "Second button link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Hero slider", "blocks": [ { "type": "slide" } ] } ]
+}
+{% endschema %}

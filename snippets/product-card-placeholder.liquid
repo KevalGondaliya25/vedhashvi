@@ -1,0 +1,18 @@
+{%- comment -%} Shown in the theme editor before a collection is selected. Accepts: index {%- endcomment -%}
+{%- liquid
+  assign names = 'A2 Gir Cow Ghee,Cold Pressed Groundnut Oil,Raw Forest Honey,Lakadong Turmeric,Whole Jaggery,Himalayan Pink Salt,Organic Moong Dal,Premium Almonds' | split: ','
+  assign prices = '2645,472,225,295,179,95,245,440' | split: ','
+  assign i = index | modulo: 8
+-%}
+<article class="card">
+  <div class="card__media">
+    <div class="card__placeholder">{% render 'brand-mark' %}<span>Add your product image</span></div>
+  </div>
+  <div class="card__body">
+    <h3 class="card__title"><a href="#">{{ names[i] }}</a></h3>
+    <div class="card__foot">
+      <div class="price"><span class="price__current">₹{{ prices[i] }}.00</span></div>
+      <button type="button" class="btn btn--sm btn--primary card__add" disabled>Add {% render 'icon', name: 'plus' %}</button>
+    </div>
+  </div>
+</article>

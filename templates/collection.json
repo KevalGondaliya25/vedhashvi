@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": { "type": "main-collection", "settings": { "per_page": 24, "enable_filters": true, "show_image": true, "show_description": true } },
+    "usp": {
+      "type": "usp-bar",
+      "blocks": {
+        "u1": { "type": "item", "settings": { "icon": "leaf", "title": "100% Natural", "text": "No chemicals or preservatives" } },
+        "u2": { "type": "item", "settings": { "icon": "truck", "title": "Free delivery", "text": "On orders above ₹499" } },
+        "u3": { "type": "item", "settings": { "icon": "clock", "title": "Same-day delivery", "text": "Ahmedabad & Gandhinagar" } },
+        "u4": { "type": "item", "settings": { "icon": "shield", "title": "Secure payment", "text": "UPI, cards & COD" } }
+      },
+      "block_order": ["u1", "u2", "u3", "u4"],
+      "settings": { "bg": "#FCECD9" }
+    }
+  },
+  "order": ["main", "usp"]
+}

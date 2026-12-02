@@ -1,0 +1,6 @@
+{%- assign r = rating | default: 5 | plus: 0 | round -%}
+<span class="stars" aria-label="{{ rating }} out of 5 stars">
+  {%- for i in (1..5) -%}
+    <span class="{% if i <= r %}is-on{% endif %}">{% render 'icon', name: 'star' %}</span>
+  {%- endfor -%}
+</span>

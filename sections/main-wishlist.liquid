@@ -1,0 +1,35 @@
+<div class="page-banner page-banner--sm">
+  <div class="container page-banner__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> {% render 'icon', name: 'chevron-right' %} <span aria-current="page">{{ section.settings.heading }}</span></nav>
+    <h1 class="page-banner__title">{{ section.settings.heading }}</h1>
+  </div>
+</div>
+<section class="section section--top-sm">
+  <div class="container" data-wishlist-page>
+    {%- unless customer -%}
+      <div class="notice" data-guest-note>
+        {% render 'icon', name: 'heart' %}
+        <p>Your wishlist is saved on this device. <a href="{{ routes.account_login_url }}?return_url={{ request.path | url_encode }}">Log in</a> or <a href="{{ routes.account_register_url }}">create an account</a> to keep it on all your devices.</p>
+      </div>
+    {%- endunless -%}
+
+    <div data-state="loading" class="grid grid--products" aria-busy="true">
+      {%- for i in (1..4) -%}<div class="card card--skeleton"><div class="card__media skeleton"></div><div class="card__body"><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line skeleton--short"></div></div></div>{%- endfor -%}
+    </div>
+    <div data-state="list" class="grid grid--products" hidden></div>
+    <div data-state="empty" class="empty-state" hidden>
+      {% render 'icon', name: 'heart' %}
+      <p class="empty-state__title">Your wishlist is empty</p>
+      <p>Tap the heart on any product to save it for later.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Explore products</a>
+    </div>
+    <div data-state="error" class="empty-state" hidden></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "My wishlist" } ]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+{%- liquid
+  assign site = shop.metaobjects.vn_site_settings['main']
+  assign c_phone = site.phone.value | default: settings.contact_phone
+  assign c_email = site.email.value | default: settings.contact_email
+  assign c_whatsapp = site.whatsapp.value | default: settings.contact_whatsapp
+  assign c_address = site.address.value | default: settings.contact_address
+-%}
+<section class="section" id="{% if section.settings.show_city %}FranchiseForm{% else %}ContactForm{% endif %}">
+  <div class="container contact">
+    <div class="contact__info">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="s-head__title">{{ section.settings.heading }}</h2>
+      <div class="rte">{{ section.settings.text }}</div>
+      <ul class="contact__list">
+        {%- if c_phone != blank -%}<li>{% render 'icon', name: 'phone' %}<div><strong>Call us</strong><a href="tel:{{ c_phone | remove: ' ' }}">{{ c_phone }}</a></div></li>{%- endif -%}
+        {%- if c_email != blank -%}<li>{% render 'icon', name: 'mail' %}<div><strong>Email</strong><a href="mailto:{{ c_email }}">{{ c_email }}</a></div></li>{%- endif -%}
+        {%- if c_whatsapp != blank -%}<li>{% render 'icon', name: 'whatsapp' %}<div><strong>WhatsApp</strong><a href="https://wa.me/{{ c_whatsapp }}" target="_blank" rel="noopener">Chat with us</a></div></li>{%- endif -%}
+        {%- if c_address != blank -%}<li>{% render 'icon', name: 'pin' %}<div><strong>Visit</strong><span>{{ c_address | escape | newline_to_br }}</span></div></li>{%- endif -%}
+      </ul>
+    </div>
+    <div class="contact__form card-box">
+      {%- form 'contact', id: section.id -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-msg form-msg--ok">{% render 'icon', name: 'check' %} {{ section.settings.success }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}<p class="form-msg form-msg--err">{{ form.errors | default_errors }}</p>{%- endif -%}
+        {%- if section.settings.form_tag != blank -%}<input type="hidden" name="contact[form]" value="{{ section.settings.form_tag }}">{%- endif -%}
+        <div class="form-grid">
+          <label class="field"><span>Full name *</span><input type="text" name="contact[name]" required autocomplete="name" value="{{ form.name }}"></label>
+          <label class="field"><span>Phone *</span><input type="tel" name="contact[phone]" required autocomplete="tel" value="{{ form.phone }}"></label>
+          <label class="field field--full"><span>Email *</span><input type="email" name="contact[email]" required autocomplete="email" value="{{ form.email }}"></label>
+          {%- if section.settings.show_city -%}
+            <label class="field"><span>City *</span><input type="text" name="contact[city]" required></label>
+            <label class="field"><span>Investment budget</span>
+              <span class="select"><select name="contact[budget]"><option>Under ₹10 lakh</option><option>₹10–20 lakh</option><option>₹20 lakh+</option></select>{% render 'icon', name: 'chevron-down' %}</span>
+            </label>
+          {%- endif -%}
+          <label class="field field--full"><span>Message</span><textarea name="contact[body]" rows="5">{{ form.body }}</textarea></label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg">{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right' %}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "We're here to help" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get in touch" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Questions about an order, a product or bulk buying? Write to us and we'll reply within one working day.</p>" },
+    { "type": "text", "id": "form_tag", "label": "Form name (shown in email)", "default": "Contact" },
+    { "type": "checkbox", "id": "show_city", "label": "Show city & budget fields (for franchise)", "default": false },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send message" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thank you! We'll get back to you shortly." }
+  ],
+  "presets": [ { "name": "Contact form" } ]
+}
+{% endschema %}

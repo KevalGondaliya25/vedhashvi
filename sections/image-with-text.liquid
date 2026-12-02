@@ -1,0 +1,64 @@
+{%- liquid
+  assign site = shop.metaobjects.vn_site_settings['main']
+  assign heading = section.settings.heading
+  assign quote = section.settings.quote
+  assign img = section.settings.image
+  assign mo_text = blank
+  if section.settings.use_site_about and site.about_heading.value != blank
+    assign heading = site.about_heading.value
+    assign quote = site.about_quote.value | default: quote
+    assign img = site.about_image.value | default: img
+    assign mo_text = site.about_text.value
+  endif
+-%}
+<section class="section{% if section.settings.tinted %} section--cream{% endif %}">
+  <div class="container iwt{% if section.settings.reverse %} iwt--reverse{% endif %}">
+    <div class="iwt__media">
+      {%- if img != blank -%}
+        {{ img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500,800,1200', sizes: '(min-width: 990px) 50vw, 100vw', alt: heading }}
+      {%- else -%}
+        <div class="iwt__art" aria-hidden="true">
+          <span class="iwt__circle"></span>{% render 'brand-mark', class: 'iwt__mark' %}
+          <span class="iwt__badge"><strong>{{ section.settings.badge_number }}</strong><small>{{ section.settings.badge_label }}</small></span>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="iwt__text">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="s-head__title">{{ heading }}</h2>
+      <div class="rte">{%- if mo_text != blank -%}<p>{{ mo_text | escape | newline_to_br }}</p>{%- else -%}{{ section.settings.text }}{%- endif -%}</div>
+      {%- if quote != blank -%}<blockquote class="pullquote">{{ quote }}</blockquote>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="iwt__points">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><span>{% render 'icon', name: 'leaf' %}</span>{{ block.settings.text }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}<a href="{{ section.settings.button_link | default: '#' }}" class="btn btn--primary">{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "checkbox", "id": "use_site_about", "label": "Use About content from Site settings metaobject", "default": true, "info": "When the Site settings metaobject has an About heading, it replaces the heading, text, quote and image below." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "reverse", "label": "Image on right", "default": false },
+    { "type": "checkbox", "id": "tinted", "label": "Cream background", "default": false },
+    { "type": "text", "id": "badge_number", "label": "Badge number (when no image)", "default": "2014" },
+    { "type": "text", "id": "badge_label", "label": "Badge label", "default": "Rooted since" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "About us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Rooted in nature" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Vedhashvi Natural began with a simple belief: food should be grown, made and delivered the way our grandparents knew it. We work directly with farmers and our own Gaushala to bring you honest food — nothing added, nothing hidden.</p>" },
+    { "type": "text", "id": "quote", "label": "Pull quote", "default": "Once upon a time, all food was natural. We're bringing it back." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [ { "type": "point", "name": "Point", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Directly sourced from farmers" } ] } ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Image with text" } ]
+}
+{% endschema %}

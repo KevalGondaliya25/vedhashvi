@@ -1,0 +1,11 @@
+{%- comment -%} Accepts: eyebrow, heading, text, link, link_label, align {%- endcomment -%}
+{%- if heading != blank or eyebrow != blank -%}
+  <div class="s-head{% if align == 'center' %} s-head--center{% endif %}">
+    <div>
+      {%- if eyebrow != blank -%}<span class="eyebrow">{{ eyebrow }}</span>{%- endif -%}
+      {%- if heading != blank -%}<h2 class="s-head__title">{{ heading }}</h2>{%- endif -%}
+      {%- if text != blank -%}<p class="s-head__text">{{ text }}</p>{%- endif -%}
+    </div>
+    {%- if link != blank -%}<a href="{{ link }}" class="link-arrow">{{ link_label | default: 'View all' }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
+  </div>
+{%- endif -%}

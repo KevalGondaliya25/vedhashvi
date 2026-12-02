@@ -1,0 +1,106 @@
+{%- liquid
+  assign site = shop.metaobjects.vn_site_settings['main']
+  assign c_phone = site.phone.value | default: settings.contact_phone
+  assign c_email = site.email.value | default: settings.contact_email
+  assign c_address = site.address.value | default: settings.contact_address
+  assign s_instagram = site.instagram.value | default: settings.social_instagram
+  assign s_facebook = site.facebook.value | default: settings.social_facebook
+  assign s_youtube = site.youtube.value | default: settings.social_youtube
+-%}
+<footer class="footer">
+  <div class="footer__wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30C240 0 480 60 720 30s480-30 720 0v30H0Z" fill="currentColor"/></svg>
+  </div>
+  <div class="footer__main">
+    <div class="container footer__grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'brand' -%}
+            <div class="footer__col footer__col--brand" {{ block.shopify_attributes }}>
+              <a href="{{ routes.root_url }}" class="footer__logo" aria-label="{{ shop.name }}">{% render 'logo', tone: 'light', width: 170 %}</a>
+              <div class="footer__about rte">{%- if site.footer_text.value != blank -%}<p>{{ site.footer_text.value | escape | newline_to_br }}</p>{%- else -%}{{ block.settings.text }}{%- endif -%}</div>
+              <div class="social">
+                {%- if s_instagram != blank -%}<a href="{{ s_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
+                {%- if s_facebook != blank -%}<a href="{{ s_facebook }}" aria-label="Facebook" target="_blank" rel="noopener">{% render 'icon', name: 'facebook' %}</a>{%- endif -%}
+                {%- if s_youtube != blank -%}<a href="{{ s_youtube }}" aria-label="YouTube" target="_blank" rel="noopener">{% render 'icon', name: 'youtube' %}</a>{%- endif -%}
+                {%- if settings.social_x != blank -%}<a href="{{ settings.social_x }}" aria-label="X" target="_blank" rel="noopener">{% render 'icon', name: 'x' %}</a>{%- endif -%}
+              </div>
+            </div>
+          {%- when 'links' -%}
+            <div class="footer__col" {{ block.shopify_attributes }}>
+              <h4 class="footer__heading">{{ block.settings.heading }}</h4>
+              <ul class="footer__links">
+                {%- for link in block.settings.menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- else -%}
+                  <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+                  <li><a href="{{ routes.search_url }}">Search</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- when 'contact' -%}
+            <div class="footer__col" {{ block.shopify_attributes }}>
+              <h4 class="footer__heading">{{ block.settings.heading }}</h4>
+              <ul class="footer__contact">
+                {%- if c_address != blank -%}<li>{% render 'icon', name: 'pin' %}<span>{{ c_address | escape | newline_to_br }}</span></li>{%- endif -%}
+                {%- if c_phone != blank -%}<li>{% render 'icon', name: 'phone' %}<a href="tel:{{ c_phone | remove: ' ' }}">{{ c_phone }}</a></li>{%- endif -%}
+                {%- if c_email != blank -%}<li>{% render 'icon', name: 'mail' %}<a href="mailto:{{ c_email }}">{{ c_email }}</a></li>{%- endif -%}
+              </ul>
+            </div>
+          {%- when 'newsletter' -%}
+            <div class="footer__col footer__col--news" {{ block.shopify_attributes }}>
+              <h4 class="footer__heading">{{ block.settings.heading }}</h4>
+              <p>{{ block.settings.text }}</p>
+              {%- form 'customer', id: 'FooterNewsletter', class: 'news-form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <p class="form-msg form-msg--ok">{% render 'icon', name: 'check' %} Thank you for subscribing!</p>
+                {%- else -%}
+                  <div class="news-form__row">
+                    <label for="FooterEmail" class="visually-hidden">Email</label>
+                    <input id="FooterEmail" type="email" name="contact[email]" placeholder="Your email address" required autocomplete="email">
+                    <button type="submit" class="btn btn--accent">Subscribe</button>
+                  </div>
+                  {%- if form.errors -%}<p class="form-msg form-msg--err">{{ form.errors | default_errors }}</p>{%- endif -%}
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.tags != blank -%}
+      <div class="container footer__tags">
+        {%- assign tag_list = section.settings.tags | split: ',' -%}
+        {%- for t in tag_list -%}<span>{{ t | strip }}</span>{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+      <ul class="payment-icons" aria-label="Payment methods">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    { "type": "text", "id": "tags", "label": "Value tags (comma separated)", "default": "Fresh, Organic, Healthy, Local, Sustainable, Chemical-free, Farm-to-home, Ethical" }
+  ],
+  "blocks": [
+    { "type": "brand", "name": "Brand", "limit": 1, "settings": [ { "type": "richtext", "id": "text", "label": "About text", "default": "<p>Pure, natural and traditionally made food — sourced directly from Indian farmers and delivered fresh to your home.</p>" } ] },
+    { "type": "links", "name": "Link list", "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Quick links" }, { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" } ] },
+    { "type": "contact", "name": "Contact", "limit": 1, "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Get in touch" } ] },
+    { "type": "newsletter", "name": "Newsletter", "limit": 1, "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Join the Vedhashvi family" }, { "type": "text", "id": "text", "label": "Text", "default": "Sign up and get 10% off your first order, plus seasonal recipes and offers." } ] }
+  ]
+}
+{% endschema %}

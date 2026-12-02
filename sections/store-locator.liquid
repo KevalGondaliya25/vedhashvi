@@ -1,0 +1,55 @@
+{%- liquid
+  assign type = 'vn_store_location'
+  assign use_mo = false
+  if section.settings.source != 'blocks' and shop.metaobjects[type].values.size > 0
+    assign use_mo = true
+    capture h
+      render 'mo-order', type: type
+    endcapture
+    assign handles = h | strip | split: ','
+  endif
+-%}
+<section class="section section--tint">
+  <div class="container">
+    {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, align: 'center' %}
+    <div class="stores" data-scroll-track>
+      {%- if use_mo -%}
+        {%- for hd in handles -%}
+          {%- assign e = shop.metaobjects[type][hd] -%}
+          {% render 'store-card', name: e.name.value, address: e.address.value, phone: e.phone.value, hours: e.hours.value, map_link: e.map_url.value %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {% render 'store-card', name: block.settings.name, address: block.settings.address, phone: block.settings.phone, hours: block.settings.hours, map_link: block.settings.map_link, attrs: block.shopify_attributes %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Store locations",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Content source", "options": [ { "value": "auto", "label": "Metaobjects if available, else blocks" }, { "value": "blocks", "label": "Blocks below only" } ], "default": "auto", "info": "Manage entries in Shopify Admin → Content → Metaobjects → Store location." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Visit us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Visit our stores" },
+    { "type": "text", "id": "text", "label": "Subheading", "default": "Taste, touch and shop in person at a Vedhashvi store near you." }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Store name", "default": "Vedhashvi – Gandhinagar" },
+        { "type": "textarea", "id": "address", "label": "Address", "default": "Sector 21, Gandhinagar, Gujarat 382021" },
+        { "type": "text", "id": "phone", "label": "Phone", "default": "+91 98765 43210" },
+        { "type": "text", "id": "hours", "label": "Hours", "default": "9:00 AM – 9:00 PM, all days" },
+        { "type": "url", "id": "map_link", "label": "Google Maps link" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [ { "name": "Store locations", "blocks": [ { "type": "store" }, { "type": "store" }, { "type": "store" } ] } ]
+}
+{% endschema %}

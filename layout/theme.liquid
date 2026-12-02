@@ -1,0 +1,114 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32.png' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ 'favicon-192.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {%- assign heading_font_url = settings.heading_font | replace: ' ', '+' -%}
+    {%- assign body_font_url = settings.body_font | replace: ' ', '+' -%}
+    <link href="https://fonts.googleapis.com/css2?family={{ heading_font_url }}:wght@500;600;700&family={{ body_font_url }}:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --c-primary: {{ settings.color_primary }};
+        --c-primary-dark: {{ settings.color_primary_dark }};
+        --c-primary-rgb: {{ settings.color_primary | color_extract: 'red' }}, {{ settings.color_primary | color_extract: 'green' }}, {{ settings.color_primary | color_extract: 'blue' }};
+        --c-secondary: {{ settings.color_secondary }};
+        --c-accent: {{ settings.color_accent }};
+        --c-sale: {{ settings.color_sale }};
+        --c-text: {{ settings.color_text }};
+        --c-bg: {{ settings.color_background }};
+        --f-heading: '{{ settings.heading_font }}', Georgia, serif;
+        --f-body: '{{ settings.body_font }}', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --logo-width: {{ settings.logo_width }}px;
+        --card-ratio: {{ settings.card_image_ratio }};
+      }
+    </style>
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.theme = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }},
+          cart: {{ routes.cart_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }},
+          productRecommendations: {{ routes.product_recommendations_url | json }}
+        },
+        cartType: {{ settings.cart_type | json }},
+        moneyFormat: {{ shop.money_format | json }},
+        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 0 | times: 100 | json }},
+        api: {
+          base: {{ settings.api_proxy_path | default: '/apps/vedhashvi' | json }},
+          wishlist: {{ settings.enable_wishlist | json }},
+          reviews: {{ settings.enable_reviews | json }}
+        },
+        customer: {% if customer %}{ "id": {{ customer.id | json }}, "firstName": {{ customer.first_name | json }} }{% else %}null{% endif %},
+        loginUrl: {{ routes.account_login_url | json }},
+        wishlistUrl: {{ settings.wishlist_page.url | default: '/pages/wishlist' | json }}
+      };
+    </script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}">
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% section 'cart-drawer' %}
+    {% render 'search-overlay' %}
+
+    {%- assign wa = shop.metaobjects.vn_site_settings['main'].whatsapp.value | default: settings.contact_whatsapp -%}
+    {%- if wa != blank -%}
+      <a class="whatsapp-float" href="https://wa.me/{{ wa | remove: '+' | remove: ' ' }}?text={{ 'Hi Vedhashvi Natural, I would like to place an order.' | url_encode }}" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+        {% render 'icon', name: 'whatsapp' %}
+      </a>
+    {%- endif -%}
+
+    <div class="toast" id="Toast" role="status" aria-live="polite"></div>
+
+    <script src="{{ 'api.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {%- if settings.enable_wishlist or settings.enable_reviews -%}
+      <script src="{{ 'commerce-extras.js' | asset_url }}" defer></script>
+    {%- endif -%}
+  </body>
+</html>

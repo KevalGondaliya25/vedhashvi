@@ -1,0 +1,70 @@
+{%- liquid
+  assign type = 'vn_testimonial'
+  assign use_mo = false
+  if section.settings.source != 'blocks' and shop.metaobjects[type].values.size > 0
+    assign use_mo = true
+    capture h
+      render 'mo-order', type: type
+    endcapture
+    assign handles = h | strip | split: ','
+  endif
+-%}
+<section class="section section--cream">
+  <div class="container reviews">
+    <div class="reviews__summary">
+      {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading %}
+      <div class="rating-big">
+        <span class="rating-big__num">{{ section.settings.rating }}</span>
+        <div>
+          {% render 'stars', rating: section.settings.rating %}
+          <p class="rating-big__count">Based on {{ section.settings.count }} reviews</p>
+        </div>
+      </div>
+      <ul class="rating-bars">
+        {%- assign bars = section.settings.distribution | split: ',' -%}
+        {%- for b in bars -%}
+          <li><span>{{ 6 | minus: forloop.index }} {% render 'icon', name: 'star' %}</span><span class="rating-bars__track"><span style="width: {{ b | strip }}%"></span></span><span>{{ b | strip }}%</span></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="reviews__list" data-scroll-track>
+      {%- if use_mo -%}
+        {%- for hd in handles -%}
+          {%- assign e = shop.metaobjects[type][hd] -%}
+          {% render 'testimonial-card', stars: e.rating.value, text: e.text.value, name: e.name.value, location: e.location.value %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {% render 'testimonial-card', stars: block.settings.stars, text: block.settings.text, name: block.settings.name, location: block.settings.location, attrs: block.shopify_attributes %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Content source", "options": [ { "value": "auto", "label": "Metaobjects if available, else blocks" }, { "value": "blocks", "label": "Blocks below only" } ], "default": "auto", "info": "Manage entries in Shopify Admin → Content → Metaobjects → Testimonial." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Testimonials" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Happy customer stories" },
+    { "type": "text", "id": "rating", "label": "Average rating", "default": "4.8" },
+    { "type": "text", "id": "count", "label": "Review count", "default": "5,000+" },
+    { "type": "text", "id": "distribution", "label": "Rating % (5★ to 1★, comma separated)", "default": "78,15,4,2,1" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Review", "default": "The A2 ghee smells exactly like what my grandmother made at home. Delivered the same evening!" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Priya Shah" },
+        { "type": "text", "id": "location", "label": "Location", "default": "Ahmedabad" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Customer reviews", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" } ] } ]
+}
+{% endschema %}

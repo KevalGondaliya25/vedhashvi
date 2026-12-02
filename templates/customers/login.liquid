@@ -1,0 +1,44 @@
+<section class="section">
+  <div class="container auth">
+    <div class="auth__box card-box">
+      <a href="{{ routes.root_url }}" class="auth__logo" aria-label="{{ shop.name }}">{% render 'logo', width: 150 %}</a>
+      <div data-login-panel>
+        <h1 class="auth__title">Welcome back</h1>
+        <p class="auth__sub">Log in to track orders and check out faster.</p>
+        {%- form 'customer_login', novalidate: 'novalidate' -%}
+          {%- if form.errors -%}<p class="form-msg form-msg--err">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <input type="hidden" name="return_to" value="{{ routes.account_url }}" data-return-to>
+          <label class="field"><span>Email</span><input type="email" name="customer[email]" autocomplete="email" required></label>
+          <label class="field"><span>Password</span><input type="password" name="customer[password]" autocomplete="current-password" required></label>
+          <a href="#recover" class="auth__link" data-toggle-recover>Forgot your password?</a>
+          <button type="submit" class="btn btn--primary btn--block btn--lg">Log in</button>
+        {%- endform -%}
+        <p class="auth__alt">New to Vedhashvi? <a href="{{ routes.account_register_url }}">Create an account</a></p>
+      </div>
+      <div data-recover-panel hidden>
+        <h2 class="auth__title">Reset password</h2>
+        <p class="auth__sub">We'll email you a link to reset your password.</p>
+        {%- form 'recover_customer_password' -%}
+          {%- if form.posted_successfully? -%}<p class="form-msg form-msg--ok">Check your email for a reset link.</p>{%- endif -%}
+          {%- if form.errors -%}<p class="form-msg form-msg--err">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+          <button type="submit" class="btn btn--primary btn--block btn--lg">Send reset link</button>
+        {%- endform -%}
+        <a href="#login" class="auth__link" data-toggle-recover>Back to login</a>
+      </div>
+      {%- if shop.checkout.guest_login -%}
+        <hr>
+        {%- form 'guest_login' -%}<button type="submit" class="btn btn--outline btn--block">Continue as guest</button>{%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    // Send shoppers back to where they were (e.g. a product's review form) after logging in.
+    var r = new URLSearchParams(location.search).get('return_url');
+    var input = document.querySelector('[data-return-to]');
+    if (r && input && /^\/(?!\/)/.test(r)) input.value = r; // same-site paths only (no open redirect)
+  })();
+</script>

@@ -1,0 +1,28 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your {{ gift_card.initial_value | money }} gift card – {{ shop.name }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: {{ settings.color_secondary }}; color: {{ settings.color_text }}; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .gc { background: #fff; border-radius: 20px; padding: 40px; max-width: 420px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.08); }
+    .gc__amt { font-size: 44px; font-weight: 700; color: {{ settings.color_primary }}; margin: 10px 0; }
+    .gc__code { font-family: monospace; font-size: 20px; letter-spacing: 2px; background: {{ settings.color_secondary }}; padding: 12px; border-radius: 10px; }
+    .gc a { display: inline-block; margin-top: 20px; background: {{ settings.color_primary }}; color: #fff; padding: 12px 24px; border-radius: 99px; text-decoration: none; }
+  </style>
+  {{ content_for_header }}
+</head>
+<body>
+  <div class="gc">
+    <img src="{{ 'logo-green.svg' | asset_url }}" width="180" height="101" alt="{{ shop.name }}" style="margin:0 auto 12px">
+    <p>Gift card</p>
+    <p class="gc__amt">{{ gift_card.balance | money }}</p>
+    {%- if gift_card.expired or gift_card.enabled != true -%}<p>This gift card is no longer active.</p>{%- endif -%}
+    <p class="gc__code">{{ gift_card.code | format_code }}</p>
+    {%- if gift_card.expires_on -%}<p>Expires {{ gift_card.expires_on | date: '%d %B %Y' }}</p>{%- endif -%}
+    <a href="{{ shop.url }}">Start shopping</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+<div class="page-banner page-banner--sm">
+  <div class="container page-banner__inner">
+    <h1 class="page-banner__title">{% if search.performed %}Results for “{{ search.terms | escape }}”{% else %}Search{% endif %}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+      <input type="hidden" name="type" value="product">
+      <label for="SearchPage" class="visually-hidden">Search</label>
+      <input id="SearchPage" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products">
+      <button type="submit" class="btn btn--primary">{% render 'icon', name: 'search' %} Search</button>
+    </form>
+  </div>
+</div>
+<section class="section section--top-sm">
+  <div class="container">
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        <div class="plp{% if search.filters.size == 0 %} plp--nofilters{% endif %}">
+          {%- if search.filters.size > 0 -%}
+            <aside class="plp__side" data-filter-drawer>
+              <div class="plp__side-head"><span>Filters</span><button type="button" class="header__icon" aria-label="Close filters" data-filter-close>{% render 'icon', name: 'close' %}</button></div>
+              {% render 'facets', results: search, sort_by: sort_by, url: routes.search_url %}
+            </aside>
+          {%- endif -%}
+          <div class="plp__main">
+            <div class="toolbar">
+              {%- if search.filters.size > 0 -%}<button type="button" class="btn btn--outline btn--sm toolbar__filter" data-filter-open>{% render 'icon', name: 'filter' %} Filter</button>{%- endif -%}
+              <p class="toolbar__count">{{ search.results_count }} results</p>
+              <label class="toolbar__sort"><span>Sort by</span>
+                <span class="select select--sm">
+                  <select data-sort-select>
+                    {%- for option in search.sort_options -%}<option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>{%- endfor -%}
+                  </select>{% render 'icon', name: 'chevron-down' %}
+                </span>
+              </label>
+            </div>
+            {%- if search.results_count > 0 -%}
+              <div class="grid grid--products grid--plp">
+                {%- for item in search.results -%}
+                  {%- if item.object_type == 'product' -%}
+                    {% render 'product-card', product: item %}
+                  {%- else -%}
+                    <a href="{{ item.url }}" class="card card--text"><div class="card__body"><p class="card__vendor">{{ item.object_type | capitalize }}</p><h3 class="card__title">{{ item.title }}</h3></div></a>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              {% render 'pagination', paginate: paginate %}
+            {%- else -%}
+              <div class="empty-state">{% render 'icon', name: 'search' %}<p class="empty-state__title">No results found</p><p>Check the spelling or try a more general term like “ghee” or “oil”.</p></div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Search results" }
+{% endschema %}

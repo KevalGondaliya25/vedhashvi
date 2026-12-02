@@ -1,0 +1,26 @@
+{%- comment -%}
+  Outputs comma-separated handles of a metaobject type's entries, ordered by their
+  "sort_order" field (missing = last) and skipping entries whose "active" field is false.
+  Usage:
+    {%- capture h -%}{% render 'mo-order', type: 'vn_hero_banner' %}{%- endcapture -%}
+    {%- assign handles = h | strip | split: ',' -%}
+{%- endcomment -%}
+{%- liquid
+  assign entries = shop.metaobjects[type].values
+  assign out = ''
+  for n in (0..60)
+    for e in entries
+      assign so = e.sort_order.value | default: 999
+      if so == n and e.active.value != false
+        assign out = out | append: e.system.handle | append: ','
+      endif
+    endfor
+  endfor
+  for e in entries
+    assign so = e.sort_order.value | default: 999
+    if so > 60 and e.active.value != false
+      assign out = out | append: e.system.handle | append: ','
+    endif
+  endfor
+  echo out
+-%}

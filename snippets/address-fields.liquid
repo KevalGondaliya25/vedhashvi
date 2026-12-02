@@ -1,0 +1,14 @@
+<div class="form-grid">
+  <label class="field"><span>First name</span><input type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></label>
+  <label class="field"><span>Last name</span><input type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></label>
+  <label class="field field--full"><span>Address</span><input type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></label>
+  <label class="field field--full"><span>Apartment, landmark</span><input type="text" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></label>
+  <label class="field"><span>City</span><input type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></label>
+  <label class="field"><span>PIN code</span><input type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></label>
+  <label class="field"><span>Country</span>
+    <span class="select"><select name="address[country]" id="AddressCountry_{{ id }}" data-default="{{ form.country }}">{{ all_country_option_tags }}</select>{% render 'icon', name: 'chevron-down' %}</span>
+  </label>
+  <label class="field"><span>State</span><input type="text" name="address[province]" value="{{ form.province }}" autocomplete="address-level1"></label>
+  <label class="field field--full"><span>Phone</span><input type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></label>
+  <label class="set-default field--full">{{ form.set_as_default_checkbox }} <span>Set as default address</span></label>
+</div>

@@ -1,0 +1,85 @@
+<section class="section">
+  <div class="container">
+    <div class="account-head">
+      <div>
+        <span class="eyebrow">My account</span>
+        <h1 class="s-head__title">Namaste, {{ customer.first_name | default: customer.email }}</h1>
+      </div>
+      <a href="{{ routes.account_logout_url }}" class="btn btn--outline btn--sm">Log out</a>
+    </div>
+    <div class="account-grid">
+      <div class="card-box">
+        <h2 class="account__h">Order history</h2>
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <table class="cart-table cart-table--orders">
+              <thead><tr><th>Order</th><th>Date</th><th>Payment</th><th>Fulfillment</th><th>Total</th></tr></thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                    <td data-label="Date">{{ order.created_at | date: '%d %b %Y' }}</td>
+                    <td data-label="Payment">{{ order.financial_status_label }}</td>
+                    <td data-label="Fulfillment">{{ order.fulfillment_status_label }}</td>
+                    <td data-label="Total">{{ order.total_price | money }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+            {% render 'pagination', paginate: paginate %}
+          {%- else -%}
+            <p>You haven't placed any orders yet.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Start shopping</a>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+      <div class="account-side">
+      <div class="card-box" data-account-extras>
+        <div class="account__h-row"><h2 class="account__h">My profile</h2><span class="badge badge--muted" data-email-status hidden></span></div>
+        <p class="account__email">{{ customer.email }}</p>
+        <div data-profile-loading><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line"></div></div>
+        <form data-profile-form hidden novalidate>
+          <div class="form-grid">
+            <label class="field"><span>First name</span><input name="firstName" autocomplete="given-name" maxlength="60" required></label>
+            <label class="field"><span>Last name</span><input name="lastName" autocomplete="family-name" maxlength="60"></label>
+          </div>
+          <label class="field"><span>Mobile number</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+          <label class="check"><input type="checkbox" name="acceptsMarketing"><span class="check__box">{% render 'icon', name: 'check' %}</span><span>Email me offers &amp; recipes</span></label>
+          <p class="form-msg" data-profile-msg hidden role="status"></p>
+          <button type="submit" class="btn btn--primary btn--sm">Save profile</button>
+        </form>
+        <hr>
+        <h3 class="account__h account__h--sm">Delivery preferences</h3>
+        <form data-prefs-form novalidate>
+          <label class="field"><span>Preferred delivery time</span>
+            <span class="select"><select name="deliverySlot"><option value="any">Any time</option><option value="morning">Morning (8–12)</option><option value="afternoon">Afternoon (12–4)</option><option value="evening">Evening (4–9)</option></select>{% render 'icon', name: 'chevron-down' %}</span>
+          </label>
+          <label class="field"><span>Language</span>
+            <span class="select"><select name="language"><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select>{% render 'icon', name: 'chevron-down' %}</span>
+          </label>
+          <fieldset class="field"><legend>Dietary preferences</legend>
+            {%- assign diets = 'jain,vegan,sugar-free,gluten-free' | split: ',' -%}
+            {%- for d in diets -%}
+              <label class="check"><input type="checkbox" name="dietary" value="{{ d }}"><span class="check__box">{% render 'icon', name: 'check' %}</span><span>{{ d | capitalize | replace: '-', ' ' }}</span></label>
+            {%- endfor -%}
+          </fieldset>
+          <p class="form-msg" data-prefs-msg hidden role="status"></p>
+          <button type="submit" class="btn btn--outline btn--sm">Save preferences</button>
+        </form>
+      </div>
+      {%- if settings.enable_wishlist -%}
+        <a class="card-box account-link" href="{{ settings.wishlist_page.url | default: '/pages/wishlist' }}">{% render 'icon', name: 'heart' %} <span><strong>My wishlist</strong><small><span data-wish-count>0</span> saved items</small></span> {% render 'icon', name: 'chevron-right' %}</a>
+      {%- endif -%}
+      <div class="card-box">
+        <h2 class="account__h">Default address</h2>
+        {%- if customer.default_address -%}
+          <p>{{ customer.default_address | format_address }}</p>
+        {%- else -%}
+          <p>No address saved yet.</p>
+        {%- endif -%}
+        <a href="{{ routes.account_addresses_url }}" class="link-arrow">Manage addresses ({{ customer.addresses_count }}) {% render 'icon', name: 'arrow-right' %}</a>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>

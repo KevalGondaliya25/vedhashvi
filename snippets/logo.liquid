@@ -1,0 +1,54 @@
+{%- comment -%}
+  Vedhashvi Natural logo, used everywhere (header, mobile menu, footer, auth pages, password page, gift card).
+  Default: the official vector logo bundled with the theme (assets/logo-green.svg, logo-white.svg).
+  A logo uploaded in Theme settings → Brand & logo overrides it.
+  Accepts:
+    tone: 'light' for dark backgrounds (white logo)
+    variant: 'full' (default, wordmark + "Natural") | 'icon' (tree mark only)
+    width: display width in px. Height always follows the logo's own aspect ratio (never stretched or cropped).
+    loading: 'eager' | 'lazy'
+    class: extra class
+{%- endcomment -%}
+{%- liquid
+  assign w = width | default: settings.logo_width
+  assign load = loading | default: 'lazy'
+  assign img = settings.logo
+  if tone == 'light' and settings.logo_light != blank
+    assign img = settings.logo_light
+  elsif tone == 'light'
+    assign img = blank
+  endif
+  if variant == 'icon'
+    assign img = blank
+  endif
+-%}
+{%- if img != blank -%}
+  {%- assign h = w | times: img.height | divided_by: img.width -%}
+  {%- assign w2 = w | times: 2 -%}
+  {{ img | image_url: width: w2 | image_tag:
+    width: w,
+    height: h,
+    loading: load,
+    widths: '120,180,240,320,480,640',
+    sizes: w | append: 'px',
+    alt: shop.name,
+    class: 'brand-logo ' | append: class
+  }}
+{%- else -%}
+  {%- liquid
+    if variant == 'icon'
+      assign file = 'logo-icon-green.svg'
+      if tone == 'light'
+        assign file = 'logo-icon-white.svg'
+      endif
+      assign h = w | times: 4035 | divided_by: 2037
+    else
+      assign file = 'logo-green.svg'
+      if tone == 'light'
+        assign file = 'logo-white.svg'
+      endif
+      assign h = w | times: 1997 | divided_by: 3546
+    endif
+  -%}
+  <img src="{{ file | asset_url }}" width="{{ w }}" height="{{ h }}" alt="{{ shop.name | default: 'Vedhashvi Natural' }}" loading="{{ load }}" decoding="async" class="brand-logo brand-logo--{{ variant | default: 'full' }} {{ class }}">
+{%- endif -%}

@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-404", "settings": {} },
+    "suggest": { "type": "featured-collection", "settings": { "collection": "signature", "eyebrow": "While you're here", "heading": "Our bestsellers", "text": "", "limit": 10, "layout": "carousel", "tinted": false } }
+  },
+  "order": ["main", "suggest"]
+}

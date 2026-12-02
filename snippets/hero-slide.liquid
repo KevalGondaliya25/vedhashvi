@@ -1,0 +1,39 @@
+{%- comment -%}
+  One hero slide. Used for both content sources (Metaobjects or section blocks).
+  Accepts: image, image_mobile, overlay, bg, text_color, align, eyebrow, heading, text (HTML), badge,
+           button_label, button_link, button2_label, button2_link, first (bool), attrs
+{%- endcomment -%}
+<div class="hero__slide{% if first %} is-active{% endif %}{% if image == blank %} hero__slide--art{% endif %} hero__slide--{{ align | default: 'left' }}" style="--slide-bg: {{ bg | default: '#18552B' }};" {{ attrs }}>
+  {%- if image != blank -%}
+    <picture class="hero__media">
+      {%- if image_mobile != blank -%}
+        <source media="(max-width: 749px)" srcset="{{ image_mobile | image_url: width: 800 }} 800w, {{ image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+      {%- endif -%}
+      {%- if first -%}
+        {{ image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750,1100,1500,2000', sizes: '100vw', alt: heading }}
+      {%- else -%}
+        {{ image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '750,1100,1500,2000', sizes: '100vw', alt: heading }}
+      {%- endif -%}
+    </picture>
+    {%- if overlay != false -%}<div class="hero__overlay"></div>{%- endif -%}
+  {%- else -%}
+    <div class="hero__art" aria-hidden="true">
+      {% render 'brand-mark', class: 'hero__mark' %}
+      <svg class="hero__leaf hero__leaf--2" viewBox="0 0 200 200"><path d="M30 170C30 80 80 20 180 20c0 100-60 150-150 150Z" fill="currentColor"/></svg>
+      {%- if badge != blank -%}<div class="hero__circle"><span>{{ badge }}</span></div>{%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="container hero__content">
+    <div class="hero__text" style="--hero-fg: {{ text_color | default: '#FFFFFF' }};">
+      {%- if eyebrow != blank -%}<span class="eyebrow eyebrow--pill">{{ eyebrow }}</span>{%- endif -%}
+      {%- if heading != blank -%}
+        {%- if first -%}<h1 class="hero__title">{{ heading }}</h1>{%- else -%}<h2 class="hero__title">{{ heading }}</h2>{%- endif -%}
+      {%- endif -%}
+      {%- if text != blank -%}<div class="hero__sub">{{ text }}</div>{%- endif -%}
+      <div class="hero__btns">
+        {%- if button_label != blank -%}<a href="{{ button_link | default: routes.all_products_collection_url }}" class="btn btn--accent btn--lg">{{ button_label }} {% render 'icon', name: 'arrow-right' %}</a>{%- endif -%}
+        {%- if button2_label != blank -%}<a href="{{ button2_link }}" class="btn btn--ghost btn--lg">{{ button2_label }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>

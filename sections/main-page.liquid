@@ -1,0 +1,15 @@
+<div class="page-banner page-banner--sm">
+  <div class="container page-banner__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> {% render 'icon', name: 'chevron-right' %} <span>{{ page.title }}</span></nav>
+    <h1 class="page-banner__title">{{ page.title }}</h1>
+  </div>
+</div>
+{%- if page.content != blank -%}
+  <section class="section section--top-sm">
+    <div class="container container--narrow rte rte--lg">{{ page.content }}</div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Page content" }
+{% endschema %}

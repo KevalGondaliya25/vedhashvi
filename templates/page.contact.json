@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "form": { "type": "contact-form", "settings": { "eyebrow": "We're here to help", "heading": "Get in touch", "form_tag": "Contact", "show_city": false, "button_label": "Send message", "success": "Thank you! We'll get back to you shortly." } },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "faq", "settings": { "question": "Do you deliver across India?", "answer": "<p>Yes. Same-day delivery in Ahmedabad &amp; Gandhinagar (order before 4 PM), next-day in the rest of Gujarat, and 2–5 days across India.</p>" } },
+        "q2": { "type": "faq", "settings": { "question": "Is shipping free?", "answer": "<p>Shipping is free on all orders above ₹499.</p>" } },
+        "q3": { "type": "faq", "settings": { "question": "Do you offer Cash on Delivery?", "answer": "<p>Yes, COD is available on most pin codes along with UPI, cards and net banking.</p>" } },
+        "q4": { "type": "faq", "settings": { "question": "What is your return policy?", "answer": "<p>If a product arrives damaged or incorrect, tell us within 48 hours of delivery and we'll replace or refund it.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": { "eyebrow": "Questions?", "heading": "Frequently asked questions" }
+    }
+  },
+  "order": ["main", "form", "faq"]
+}

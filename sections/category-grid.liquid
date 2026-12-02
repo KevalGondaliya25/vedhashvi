@@ -1,0 +1,53 @@
+<section class="section">
+  <div class="container">
+    {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, link: section.settings.link, link_label: 'View all' %}
+    <div class="cats{% if section.settings.style == 'circle' %} cats--circle{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign title = block.settings.title | default: c.title | default: 'Category'
+          assign img = block.settings.image | default: c.featured_image
+        -%}
+        <a href="{{ c.url | default: '#' }}" class="cat" style="--cat-tint: {{ block.settings.tint }};" {{ block.shopify_attributes }}>
+          <span class="cat__media">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200,300,400', sizes: '160px', alt: title }}
+            {%- else -%}
+              <span class="cat__emoji" aria-hidden="true">{{ block.settings.emoji }}</span>
+            {%- endif -%}
+          </span>
+          <span class="cat__title">{{ title }}</span>
+          {%- if c != blank and section.settings.show_count -%}<span class="cat__count">{{ c.products_count }} items</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop by category" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Browse categories" },
+    { "type": "url", "id": "link", "label": "View all link" },
+    { "type": "select", "id": "style", "label": "Style", "options": [ { "value": "circle", "label": "Circles" }, { "value": "card", "label": "Cards" } ], "default": "circle" },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title (optional)" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "text", "id": "emoji", "label": "Emoji shown when no image", "default": "🌿" },
+        { "type": "color", "id": "tint", "label": "Tint", "default": "#FCECD9" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [ { "name": "Category grid", "blocks": [ { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" } ] } ]
+}
+{% endschema %}

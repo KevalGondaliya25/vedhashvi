@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-article", "settings": {} },
+    "shop": { "type": "featured-collection", "settings": { "collection": "signature", "eyebrow": "Shop the story", "heading": "Our signature products", "text": "", "limit": 10, "layout": "carousel", "tinted": true } }
+  },
+  "order": ["main", "shop"]
+}

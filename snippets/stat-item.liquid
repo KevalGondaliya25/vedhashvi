@@ -1,0 +1,8 @@
+{%- comment -%} Accepts: icon, number, suffix, label, attrs {%- endcomment -%}
+{%- assign allowed = 'heart,sprout,leaf,store,truck,star' | split: ',' -%}
+{%- assign ic = 'leaf' -%}{%- if allowed contains icon -%}{%- assign ic = icon -%}{%- endif -%}
+<div class="stat" {{ attrs }}>
+  <span class="stat__icon">{% render 'icon', name: ic %}</span>
+  <span class="stat__num" data-count="{{ number }}">{{ number }}</span><span class="stat__suffix">{{ suffix }}</span>
+  <span class="stat__label">{{ label }}</span>
+</div>

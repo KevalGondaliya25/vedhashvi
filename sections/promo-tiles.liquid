@@ -1,0 +1,59 @@
+{%- liquid
+  assign type = 'vn_promo_tile'
+  assign use_mo = false
+  if section.settings.source != 'blocks' and shop.metaobjects[type].values.size > 0
+    assign use_mo = true
+    capture h
+      render 'mo-order', type: type
+    endcapture
+    assign handles = h | strip | split: ','
+  endif
+-%}
+{%- if use_mo -%}{%- assign tile_count = handles.size -%}{%- else -%}{%- assign tile_count = section.blocks.size -%}{%- endif -%}
+<section class="section">
+  <div class="container">
+    {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, align: 'center' %}
+    <div class="tiles tiles--{{ tile_count }}">
+      {%- if use_mo -%}
+        {%- for hd in handles -%}
+          {%- assign e = shop.metaobjects[type][hd] -%}
+          {% render 'promo-tile', image: e.image.value, emoji: e.emoji.value, eyebrow: e.eyebrow.value, heading: e.heading.value, button_label: e.button_label.value, link: e.link.value, bg: e.background_color.value, fg: e.text_color.value %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {% render 'promo-tile', image: block.settings.image, emoji: block.settings.emoji, eyebrow: block.settings.eyebrow, heading: block.settings.heading, button_label: block.settings.button_label, link: block.settings.link, bg: block.settings.bg, fg: block.settings.fg, attrs: block.shopify_attributes %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo tiles",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Content source", "options": [ { "value": "auto", "label": "Metaobjects if available, else blocks" }, { "value": "blocks", "label": "Blocks below only" } ], "default": "auto", "info": "Manage entries in Shopify Admin → Content → Metaobjects → Promo tile." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "For little ones" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Healthy choices for happy kids" },
+    { "type": "text", "id": "text", "label": "Subheading" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "emoji", "label": "Emoji (when no image)", "default": "🍪" },
+        { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Up to 20% off" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Millet & jaggery cookies" },
+        { "type": "text", "id": "button_label", "label": "Link label", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "color", "id": "bg", "label": "Background", "default": "#FCECD9" },
+        { "type": "color", "id": "fg", "label": "Text", "default": "#18552B" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "Promo tiles", "blocks": [ { "type": "tile" }, { "type": "tile" }, { "type": "tile" } ] } ]
+}
+{% endschema %}

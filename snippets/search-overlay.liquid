@@ -1,0 +1,21 @@
+<div class="search-overlay" id="SearchOverlay" aria-hidden="true">
+  <div class="search-overlay__panel">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__form" data-predictive-search>
+      <input type="hidden" name="type" value="product">
+      <input type="hidden" name="options[prefix]" value="last">
+      {% render 'icon', name: 'search' %}
+      <label for="OverlaySearch" class="visually-hidden">Search</label>
+      <input id="OverlaySearch" type="search" name="q" placeholder="What are you looking for?" autocomplete="off" data-search-input>
+      <button type="button" class="header__icon" aria-label="Close search" data-search-close>{% render 'icon', name: 'close' %}</button>
+      <div class="predictive" data-search-results hidden></div>
+    </form>
+    <div class="search-overlay__hot">
+      <span>Popular:</span>
+      {%- assign hot = 'Ghee,Groundnut Oil,Honey,Jaggery,Turmeric,Dry Fruits' | split: ',' -%}
+      {%- for term in hot -%}
+        <a href="{{ routes.search_url }}?q={{ term | url_encode }}&type=product">{{ term }}</a>
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="search-overlay__bg" data-search-close></div>
+</div>

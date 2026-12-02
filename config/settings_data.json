@@ -1,0 +1,19 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "logo_width": 150,
+      "color_primary": "#18552B",
+      "color_primary_dark": "#0F3A1C",
+      "color_secondary": "#FCECD9",
+      "color_accent": "#D98E2B",
+      "color_sale": "#C2410C",
+      "color_text": "#1D2A21",
+      "color_background": "#FFFCF7",
+      "heading_font": "Fraunces",
+      "body_font": "DM Sans",
+      "cart_type": "drawer",
+      "free_shipping_threshold": 499
+    }
+  }
+}

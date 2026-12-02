@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "main-blog", "settings": {} }, "news": { "type": "newsletter", "settings": {} } },
+  "order": ["main", "news"]
+}

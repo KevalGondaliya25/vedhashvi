@@ -1,0 +1,148 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title"
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "fallback_text": "Loved by 5,000+ families"
+          }
+        },
+        "price": {
+          "type": "price"
+        },
+        "variants": {
+          "type": "variant_picker"
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_whatsapp": true
+          }
+        },
+        "trust": {
+          "type": "trust"
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {
+            "heading": "Fast delivery"
+          }
+        },
+        "desc": {
+          "type": "description"
+        },
+        "tab_ship": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>Orders are packed within 24 hours. Same-day delivery in Ahmedabad &amp; Gandhinagar for orders placed before 4 PM. Food products can be returned within 48 hours of delivery if damaged or incorrect.</p>"
+          }
+        },
+        "tab_why": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Why Vedhashvi?",
+            "content": "<ul><li>Sourced directly from partner farmers</li><li>No chemicals, preservatives or artificial colours</li><li>Small-batch processing for freshness</li><li>Lab-tested for purity</li></ul>"
+          }
+        },
+        "share": {
+          "type": "share"
+        }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "price",
+        "variants",
+        "buy",
+        "trust",
+        "delivery",
+        "desc",
+        "tab_ship",
+        "tab_why",
+        "share"
+      ],
+      "settings": {}
+    },
+    "usp": {
+      "type": "usp-bar",
+      "blocks": {
+        "u1": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "100% Natural",
+            "text": "No chemicals or preservatives"
+          }
+        },
+        "u2": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free delivery",
+            "text": "On orders above ₹499"
+          }
+        },
+        "u3": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure payment",
+            "text": "UPI, cards & COD"
+          }
+        },
+        "u4": {
+          "type": "item",
+          "settings": {
+            "icon": "sprout",
+            "title": "Farmer first",
+            "text": "Fair prices for growers"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ],
+      "settings": {
+        "bg": "#FCECD9"
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "eyebrow": "Pairs well with",
+        "heading": "You may also like",
+        "limit": 8
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently viewed"
+      }
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "What customers say"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "usp",
+    "related",
+    "recent"
+  ]
+}

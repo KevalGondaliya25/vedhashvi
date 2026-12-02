@@ -1,0 +1,57 @@
+<section class="section{% if section.settings.tinted %} section--tint{% endif %}" data-tabs>
+  <div class="container">
+    {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, align: 'center' %}
+
+    <div class="chips" role="tablist">
+      {%- for block in section.blocks -%}
+        <button type="button" role="tab" class="chip{% if forloop.first %} is-active{% endif %}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-tab="{{ block.id }}" {{ block.shopify_attributes }}>
+          {{ block.settings.label | default: block.settings.collection.title | default: 'Tab' }}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- assign c = block.settings.collection -%}
+      <div class="tab-panel{% if forloop.first %} is-active{% endif %}" role="tabpanel" data-tab-panel="{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
+        <div class="grid grid--products{% if section.settings.layout == 'carousel' %} grid--scroll{% endif %}">
+          {%- if c != blank and c.products_count > 0 -%}
+            {%- for product in c.products limit: section.settings.limit -%}
+              {% render 'product-card', product: product %}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..4) -%}{% render 'product-card-placeholder', index: i %}{%- endfor -%}
+          {%- endif -%}
+        </div>
+        {%- if c != blank -%}
+          <div class="center mt-lg"><a href="{{ c.url }}" class="btn btn--outline">View all {{ block.settings.label | default: c.title }} {% render 'icon', name: 'arrow-right' %}</a></div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection tabs",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Bestsellers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer-trusted selections" },
+    { "type": "text", "id": "text", "label": "Subheading", "default": "Loved by thousands of families for purity and taste." },
+    { "type": "range", "id": "limit", "label": "Products per tab", "min": 4, "max": 16, "step": 1, "default": 8 },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [ { "value": "grid", "label": "Grid" }, { "value": "carousel", "label": "Swipe carousel" } ], "default": "grid" },
+    { "type": "checkbox", "id": "tinted", "label": "Tinted background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Tab label (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [ { "name": "Collection tabs", "blocks": [ { "type": "tab" }, { "type": "tab" } ] } ]
+}
+{% endschema %}

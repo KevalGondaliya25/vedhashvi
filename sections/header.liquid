@@ -1,0 +1,189 @@
+{%- liquid
+  assign menu = section.settings.menu
+-%}
+<header class="header{% if section.settings.sticky %} header--sticky{% endif %}" data-header>
+  <div class="container header__top">
+    <button class="header__icon header__burger" type="button" aria-label="Open menu" data-drawer-open="MenuDrawer">
+      {% render 'icon', name: 'menu' %}
+    </button>
+
+    <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
+      {% render 'logo', loading: 'eager', class: 'header__logo-img' %}
+    </a>
+
+    {%- if section.settings.show_search -%}
+      <form action="{{ routes.search_url }}" method="get" role="search" class="header__search" data-predictive-search>
+        <input type="hidden" name="type" value="product">
+        <input type="hidden" name="options[prefix]" value="last">
+        <label for="HeaderSearch" class="visually-hidden">Search</label>
+        <input id="HeaderSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.search_placeholder }}" autocomplete="off" data-search-input>
+        <button type="submit" class="header__search-btn" aria-label="Search">{% render 'icon', name: 'search' %}</button>
+        <div class="predictive" data-search-results hidden></div>
+      </form>
+    {%- endif -%}
+
+    <div class="header__actions">
+      <button class="header__icon header__search-toggle" type="button" aria-label="Search" data-search-open>
+        {% render 'icon', name: 'search' %}
+      </button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__icon header__account">
+          {% render 'icon', name: 'user' %}
+          <span class="header__icon-label">{% if customer %}Hi, {{ customer.first_name | default: 'there' }}{% else %}Login{% endif %}</span>
+        </a>
+      {%- endif -%}
+      {%- if settings.enable_wishlist -%}
+        <a href="{{ settings.wishlist_page.url | default: '/pages/wishlist' }}" class="header__icon header__wish" aria-label="Wishlist">
+          {% render 'icon', name: 'heart' %}
+          <span class="header__icon-label">Wishlist</span>
+          <span class="cart-count is-empty" data-wish-count>0</span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="header__icon header__cart" data-cart-open aria-label="Cart">
+        {% render 'icon', name: 'cart' %}
+        <span class="header__icon-label">Cart</span>
+        <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="header__nav" aria-label="Main">
+    <div class="container">
+      <ul class="nav">
+        {%- for link in menu.links -%}
+          {%- liquid
+            assign is_mega = false
+            for child in link.links
+              if child.links.size > 0
+                assign is_mega = true
+              endif
+            endfor
+          -%}
+          <li class="nav__item{% if link.links.size > 0 %} nav__item--has-children{% endif %}{% if is_mega %} nav__item--mega{% endif %}">
+            <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}">
+              {{ link.title }}
+              {%- if link.links.size > 0 %}{% render 'icon', name: 'chevron-down' %}{% endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              {%- if is_mega -%}
+                <div class="mega">
+                  <div class="container mega__inner">
+                    <div class="mega__cols">
+                      {%- for child in link.links -%}
+                        <div class="mega__col">
+                          <a href="{{ child.url }}" class="mega__heading">{{ child.title }}</a>
+                          {%- if child.links.size > 0 -%}
+                            <ul>
+                              {%- for grandchild in child.links -%}
+                                <li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                    {%- if section.settings.mega_image != blank -%}
+                      <a href="{{ section.settings.mega_link }}" class="mega__promo">
+                        {{ section.settings.mega_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: section.settings.mega_heading }}
+                        <span class="mega__promo-text">{{ section.settings.mega_heading }}</span>
+                      </a>
+                    {%- else -%}
+                      <a href="{{ section.settings.mega_link | default: routes.all_products_collection_url }}" class="mega__promo mega__promo--plain">
+                        <span class="eyebrow">Fresh this week</span>
+                        <span class="mega__promo-text">{{ section.settings.mega_heading }}</span>
+                        <span class="link-arrow">Shop now {% render 'icon', name: 'arrow-right' %}</span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- else -%}
+                <ul class="dropdown">
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.nav_highlight_label != blank -%}
+        <a href="{{ section.settings.nav_highlight_link }}" class="nav__highlight">{% render 'icon', name: 'gift' %} {{ section.settings.nav_highlight_label }}</a>
+      {%- endif -%}
+    </div>
+  </nav>
+</header>
+
+<div class="drawer drawer--left" id="MenuDrawer" aria-hidden="true" data-drawer>
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer__head">
+      <a href="{{ routes.root_url }}" class="drawer__brand" aria-label="{{ shop.name }}">{% render 'logo', width: 120 %}</a>
+      <button class="header__icon" type="button" aria-label="Close menu" data-drawer-close>{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      <ul class="mnav">
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details>
+                <summary>{{ link.title }} {% render 'icon', name: 'chevron-down' %}</summary>
+                <ul>
+                  <li><a href="{{ link.url }}" class="mnav__all">View all {{ link.title }}</a></li>
+                  {%- for child in link.links -%}
+                    <li>
+                      {%- if child.links.size > 0 -%}
+                        <details>
+                          <summary>{{ child.title }} {% render 'icon', name: 'chevron-down' %}</summary>
+                          <ul>
+                            <li><a href="{{ child.url }}" class="mnav__all">View all</a></li>
+                            {%- for grandchild in child.links -%}
+                              <li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>
+                            {%- endfor -%}
+                          </ul>
+                        </details>
+                      {%- else -%}
+                        <a href="{{ child.url }}">{{ child.title }}</a>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="mnav__extra">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'icon', name: 'user' %} {% if customer %}My account{% else %}Login / Register{% endif %}</a>
+        {%- endif -%}
+        {%- assign c_phone = shop.metaobjects.vn_site_settings['main'].phone.value | default: settings.contact_phone -%}
+        {%- if c_phone != blank -%}
+          <a href="tel:{{ c_phone | remove: ' ' }}">{% render 'icon', name: 'phone' %} {{ c_phone }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Add 3 levels of links to show a mega menu." },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "checkbox", "id": "show_search", "label": "Show search bar", "default": true },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search ghee, oils, dal, spices…" },
+    { "type": "header", "content": "Highlighted link" },
+    { "type": "text", "id": "nav_highlight_label", "label": "Label", "default": "Festive Offers" },
+    { "type": "url", "id": "nav_highlight_link", "label": "Link" },
+    { "type": "header", "content": "Mega menu promo" },
+    { "type": "image_picker", "id": "mega_image", "label": "Image" },
+    { "type": "text", "id": "mega_heading", "label": "Heading", "default": "Farm-fresh staples, delivered" },
+    { "type": "url", "id": "mega_link", "label": "Link" }
+  ]
+}
+{% endschema %}

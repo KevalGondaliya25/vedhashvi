@@ -1,0 +1,24 @@
+{%- comment -%}
+  Renders a price block.
+  Accepts: variant (required), size: 'lg' (optional), show_save (bool)
+{%- endcomment -%}
+{%- liquid
+  assign on_sale = false
+  if variant.compare_at_price > variant.price
+    assign on_sale = true
+    assign saving = variant.compare_at_price | minus: variant.price
+    assign saving_pct = saving | times: 100 | divided_by: variant.compare_at_price
+  endif
+-%}
+<div class="price{% if size == 'lg' %} price--lg{% endif %}{% if on_sale %} price--sale{% endif %}" data-price-wrap>
+  <span class="price__current" data-price>{{ variant.price | money }}</span>
+  <s class="price__compare" data-compare-price{% unless on_sale %} hidden{% endunless %}>{% if on_sale %}{{ variant.compare_at_price | money }}{% endif %}</s>
+  {%- if show_save -%}
+    <span class="price__save" data-save{% unless on_sale %} hidden{% endunless %}>{% if on_sale %}Save {{ saving | money }} ({{ saving_pct }}% off){% endif %}</span>
+  {%- endif -%}
+</div>
+{%- if variant.unit_price_measurement -%}
+  <div class="price__unit">
+    {{ variant.unit_price | money }}/{% if variant.unit_price_measurement.reference_value != 1 %}{{ variant.unit_price_measurement.reference_value }}{% endif %}{{ variant.unit_price_measurement.reference_unit }}
+  </div>
+{%- endif -%}

@@ -1,0 +1,12 @@
+{%- comment -%} Accepts: name, address, phone, hours, map_link, attrs {%- endcomment -%}
+<div class="store" {{ attrs }}>
+  <div class="store__icon">{% render 'icon', name: 'store' %}</div>
+  <h3 class="store__name">{{ name }}</h3>
+  <p class="store__addr">{{ address | escape | newline_to_br }}</p>
+  {%- if hours != blank -%}<p class="store__meta">{% render 'icon', name: 'clock' %} {{ hours }}</p>{%- endif -%}
+  <div class="store__actions">
+    {%- if phone != blank -%}<a href="tel:{{ phone | remove: ' ' }}" class="btn btn--xs btn--outline">{% render 'icon', name: 'phone' %} Call</a>{%- endif -%}
+    {%- if map_link != blank -%}{%- assign map = map_link -%}{%- else -%}{%- assign map = address | url_encode | prepend: 'https://www.google.com/maps/search/?api=1&query=' -%}{%- endif -%}
+    <a href="{{ map }}" target="_blank" rel="noopener" class="btn btn--xs btn--primary">{% render 'icon', name: 'pin' %} Directions</a>
+  </div>
+</div>

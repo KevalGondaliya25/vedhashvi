@@ -1,0 +1,175 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "s1": { "type": "slide", "settings": {
+          "bg": "#18552B", "text_color": "#FFFFFF", "align": "left", "overlay": true,
+          "eyebrow": "100% Natural · Farm to Home",
+          "heading": "Pure food, the way nature intended",
+          "text": "<p>Bilona A2 Gir cow ghee, cold-pressed oils, unpolished dals and chemical-free spices — straight from Indian farms to your kitchen.</p>",
+          "badge": "Since 2014",
+          "button_label": "Shop bestsellers", "button_link": "shopify://collections/signature",
+          "button2_label": "Our story", "button2_link": "shopify://pages/about-us"
+        } },
+        "s2": { "type": "slide", "settings": {
+          "bg": "#7A4A12", "text_color": "#FFFFFF", "align": "left", "overlay": true,
+          "eyebrow": "Slow-churned · Small batch",
+          "heading": "Vedic Bilona A2 Gir Cow Ghee",
+          "text": "<p>Hand-churned from curd, the traditional way. Rich aroma, golden grain, and nothing else added.</p>",
+          "badge": "Up to 15% off",
+          "button_label": "Shop ghee", "button_link": "shopify://collections/ghee-butter",
+          "button2_label": "", "button2_link": ""
+        } },
+        "s3": { "type": "slide", "settings": {
+          "bg": "#2E5E3A", "text_color": "#FFFFFF", "align": "left", "overlay": true,
+          "eyebrow": "Wooden ghani · Cold pressed",
+          "heading": "Oils that keep their goodness",
+          "text": "<p>Groundnut, sesame, sunflower and coconut oils pressed slowly at low temperature.</p>",
+          "badge": "Free delivery ₹499+",
+          "button_label": "Shop oils", "button_link": "shopify://collections/edible-oils",
+          "button2_label": "", "button2_link": ""
+        } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": { "autoplay_speed": 6 }
+    },
+    "usp": {
+      "type": "usp-bar",
+      "blocks": {
+        "u1": { "type": "item", "settings": { "icon": "leaf", "title": "100% Natural", "text": "No chemicals or preservatives" } },
+        "u2": { "type": "item", "settings": { "icon": "truck", "title": "Free delivery", "text": "On orders above ₹499" } },
+        "u3": { "type": "item", "settings": { "icon": "clock", "title": "Same-day delivery", "text": "Ahmedabad & Gandhinagar" } },
+        "u4": { "type": "item", "settings": { "icon": "sprout", "title": "Farmer first", "text": "Sourced directly from 450+ farmers" } }
+      },
+      "block_order": ["u1", "u2", "u3", "u4"],
+      "settings": { "bg": "#FCECD9" }
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "c1": { "type": "category", "settings": { "collection": "ghee-butter", "title": "Ghee & Butter", "emoji": "🧈", "tint": "#FCECD9" } },
+        "c2": { "type": "category", "settings": { "collection": "edible-oils", "title": "Cold-pressed Oils", "emoji": "🫒", "tint": "#E6F2E3" } },
+        "c3": { "type": "category", "settings": { "collection": "pulses-dal", "title": "Pulses & Dal", "emoji": "🫘", "tint": "#FBE3C8" } },
+        "c4": { "type": "category", "settings": { "collection": "spices-masala", "title": "Spices & Masala", "emoji": "🌶️", "tint": "#FADCD3" } },
+        "c5": { "type": "category", "settings": { "collection": "natural-sweeteners", "title": "Jaggery & Sugar", "emoji": "🍯", "tint": "#FCECD9" } },
+        "c6": { "type": "category", "settings": { "collection": "dry-fruits-nuts", "title": "Dry Fruits & Nuts", "emoji": "🥜", "tint": "#EFE6D8" } },
+        "c7": { "type": "category", "settings": { "collection": "rice-grains", "title": "Rice & Grains", "emoji": "🌾", "tint": "#E6F2E3" } },
+        "c8": { "type": "category", "settings": { "collection": "healthy-snacks", "title": "Healthy Snacks", "emoji": "🍪", "tint": "#FBE3C8" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+      "settings": { "eyebrow": "Shop by category", "heading": "Browse categories", "link": "shopify://collections", "style": "circle", "show_count": false }
+    },
+    "tabs": {
+      "type": "collection-tabs",
+      "blocks": {
+        "t1": { "type": "tab", "settings": { "collection": "signature", "label": "Signature products" } },
+        "t2": { "type": "tab", "settings": { "collection": "ghee-butter", "label": "Ghee & Butter" } },
+        "t3": { "type": "tab", "settings": { "collection": "pulses-dal", "label": "Pulses & Dal" } },
+        "t4": { "type": "tab", "settings": { "collection": "edible-oils", "label": "Edible Oils" } },
+        "t5": { "type": "tab", "settings": { "collection": "spices-masala", "label": "Spices" } },
+        "t6": { "type": "tab", "settings": { "collection": "natural-sweeteners", "label": "Natural Sweeteners" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5", "t6"],
+      "settings": { "eyebrow": "Bestsellers", "heading": "Customer-trusted selections", "text": "Loved by thousands of families for purity and taste.", "limit": 8, "layout": "grid", "tinted": false }
+    },
+    "kids": {
+      "type": "promo-tiles",
+      "blocks": {
+        "k1": { "type": "tile", "settings": { "emoji": "🍪", "eyebrow": "10% off", "heading": "Millet & jaggery cookies", "button_label": "Shop cookies", "link": "shopify://collections/healthy-snacks", "bg": "#FCECD9", "fg": "#18552B" } },
+        "k2": { "type": "tile", "settings": { "emoji": "🍯", "eyebrow": "Pure & raw", "heading": "Honey kids love", "button_label": "Shop honey", "link": "shopify://collections/natural-sweeteners", "bg": "#18552B", "fg": "#FCECD9" } },
+        "k3": { "type": "tile", "settings": { "emoji": "🥜", "eyebrow": "Brain food", "heading": "Dry fruits for lunch boxes", "button_label": "Shop dry fruits", "link": "shopify://collections/dry-fruits-nuts", "bg": "#F3D9B1", "fg": "#5A3410" } }
+      },
+      "block_order": ["k1", "k2", "k3"],
+      "settings": { "eyebrow": "For little ones", "heading": "Healthy choices for happy kids", "text": "" }
+    },
+    "fresh": {
+      "type": "featured-collection",
+      "settings": { "collection": "fresh-choices", "eyebrow": "Just in", "heading": "Fresh choices waiting for you", "text": "", "limit": 12, "layout": "carousel", "tinted": true }
+    },
+    "stats": {
+      "type": "stats",
+      "blocks": {
+        "st1": { "type": "stat", "settings": { "icon": "heart", "number": 100000, "suffix": "+", "label": "Happy customers" } },
+        "st2": { "type": "stat", "settings": { "icon": "sprout", "number": 450, "suffix": "+", "label": "Partner farmers" } },
+        "st3": { "type": "stat", "settings": { "icon": "leaf", "number": 1500, "suffix": "+", "label": "Natural products" } },
+        "st4": { "type": "stat", "settings": { "icon": "store", "number": 14, "suffix": "", "label": "Stores across Gujarat" } }
+      },
+      "block_order": ["st1", "st2", "st3", "st4"],
+      "settings": { "eyebrow": "Our impact", "heading": "Inspired by nature, trusted by you", "text": "", "bg": "#18552B" }
+    },
+    "about": {
+      "type": "image-with-text",
+      "blocks": {
+        "p1": { "type": "point", "settings": { "text": "Directly sourced from farmers — fair prices, no middlemen" } },
+        "p2": { "type": "point", "settings": { "text": "Our own Gaushala for pure A2 milk and Bilona ghee" } },
+        "p3": { "type": "point", "settings": { "text": "Lab-tested, chemical-free and minimally processed" } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": {
+        "reverse": false, "tinted": true, "badge_number": "2014", "badge_label": "Rooted since",
+        "eyebrow": "About Vedhashvi", "heading": "Rooted in nature, proven by trust",
+        "text": "<p>Vedhashvi Natural began with a simple belief: food should be grown, made and delivered the way our grandparents knew it. We work hand-in-hand with farmers and run our own Gaushala so every jar of ghee, every bottle of oil and every pack of dal is honest and pure.</p>",
+        "quote": "Once upon a time, all food was natural. We're bringing it back.",
+        "button_label": "Read our story", "button_link": "shopify://pages/about-us"
+      }
+    },
+    "stores": {
+      "type": "store-locator",
+      "blocks": {
+        "sl1": { "type": "store", "settings": { "name": "Vedhashvi – Kudasan", "address": "Kudasan–Sargasan Road, Gandhinagar, Gujarat", "phone": "+91 98765 43210", "hours": "9:00 AM – 9:30 PM", "map_link": "" } },
+        "sl2": { "type": "store", "settings": { "name": "Vedhashvi – Satellite", "address": "Satellite Road, Ahmedabad, Gujarat", "phone": "+91 98765 43211", "hours": "9:00 AM – 9:30 PM", "map_link": "" } },
+        "sl3": { "type": "store", "settings": { "name": "Vedhashvi – Science City", "address": "Science City Road, Ahmedabad, Gujarat", "phone": "+91 98765 43212", "hours": "9:00 AM – 9:30 PM", "map_link": "" } },
+        "sl4": { "type": "store", "settings": { "name": "Vedhashvi – Vesu", "address": "Vesu, Surat, Gujarat", "phone": "+91 98765 43213", "hours": "9:00 AM – 9:30 PM", "map_link": "" } }
+      },
+      "block_order": ["sl1", "sl2", "sl3", "sl4"],
+      "settings": { "eyebrow": "Visit us", "heading": "Visit our stores", "text": "Taste, touch and shop in person at a Vedhashvi store near you." }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "stars": 5, "text": "The A2 ghee smells exactly like what my grandmother made at home. Delivered the same evening!", "name": "Priya Shah", "location": "Ahmedabad" } },
+        "r2": { "type": "review", "settings": { "stars": 5, "text": "Switched our whole kitchen to their cold-pressed groundnut oil. You can taste the difference in every dish.", "name": "Rohan Mehta", "location": "Gandhinagar" } },
+        "r3": { "type": "review", "settings": { "stars": 5, "text": "Unpolished dals that cook faster and taste better. Packaging is neat and delivery is always on time.", "name": "Dr. Kavita Rao", "location": "Surat" } },
+        "r4": { "type": "review", "settings": { "stars": 4, "text": "My kids love the millet jaggery cookies — finally a snack I don't feel guilty about.", "name": "Neha Patel", "location": "Vadodara" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"],
+      "settings": { "eyebrow": "Testimonials", "heading": "Happy customer stories", "rating": "4.8", "count": "5,000+", "distribution": "78,15,4,2,1" }
+    },
+    "franchise": {
+      "type": "franchise",
+      "blocks": {
+        "f1": { "type": "benefit", "settings": { "title": "Low investment", "text": "Start with a compact format" } },
+        "f2": { "type": "benefit", "settings": { "title": "Less floor space", "text": "From 300 sq. ft." } },
+        "f3": { "type": "benefit", "settings": { "title": "High returns & margins", "text": "Healthy, repeat-purchase categories" } },
+        "f4": { "type": "benefit", "settings": { "title": "1,500+ products", "text": "A wide, trusted range" } },
+        "f5": { "type": "benefit", "settings": { "title": "Full support", "text": "Setup, training and marketing" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "f5"],
+      "settings": { "bg": "#0F3A1C", "eyebrow": "Partner with us", "heading": "Be a hand that spreads purity", "text": "<p>Open a Vedhashvi Natural franchise store and bring honest, natural food to your neighbourhood.</p>", "button_label": "Enquire now", "button_link": "shopify://pages/franchise" }
+    },
+    "blog": {
+      "type": "blog-posts",
+      "settings": { "blog": "news", "eyebrow": "Learn, grow & live natural", "heading": "News & blog", "text": "", "limit": 3 }
+    },
+    "marquee": {
+      "type": "logo-marquee",
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "name": "No preservatives" } },
+        "l2": { "type": "logo", "settings": { "name": "Cold pressed" } },
+        "l3": { "type": "logo", "settings": { "name": "Bilona method" } },
+        "l4": { "type": "logo", "settings": { "name": "Unpolished" } },
+        "l5": { "type": "logo", "settings": { "name": "Farmer sourced" } },
+        "l6": { "type": "logo", "settings": { "name": "Lab tested" } },
+        "l7": { "type": "logo", "settings": { "name": "Plastic-light packaging" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4", "l5", "l6", "l7"],
+      "settings": { "heading": "Our promise in every pack", "speed": 35 }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": { "heading": "Get 10% off your first order", "text": "Join our newsletter for seasonal offers, recipes and farm stories." }
+    }
+  },
+  "order": ["hero", "usp", "categories", "tabs", "kids", "fresh", "stats", "about", "stores", "reviews", "franchise", "blog", "marquee", "newsletter"]
+}

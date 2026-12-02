@@ -1,0 +1,100 @@
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+<div class="page-banner{% if collection.image %} page-banner--image{% endif %}">
+  {%- if collection.image and section.settings.show_image -%}
+    {{ collection.image | image_url: width: 1800 | image_tag: class: 'page-banner__img', loading: 'eager', widths: '750,1100,1500,1800', sizes: '100vw', alt: collection.title }}
+  {%- endif -%}
+  <div class="container page-banner__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> {% render 'icon', name: 'chevron-right' %}
+      <a href="{{ routes.collections_url }}">Shop</a> {% render 'icon', name: 'chevron-right' %}
+      <span aria-current="page">{{ collection.title }}</span>
+    </nav>
+    <h1 class="page-banner__title">{{ collection.title }}</h1>
+    {%- if collection.description != blank and section.settings.show_description -%}
+      <div class="page-banner__desc rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if section.settings.chips_menu != blank -%}
+  <div class="container">
+    <div class="chips chips--left chips--scroll">
+      {%- for link in section.settings.chips_menu.links -%}
+        <a href="{{ link.url }}" class="chip{% if link.active %} is-active{% endif %}">{{ link.title }}</a>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<section class="section section--top-sm">
+  <div class="container">
+    {%- paginate collection.products by section.settings.per_page -%}
+      <div class="plp{% if section.settings.enable_filters == false %} plp--nofilters{% endif %}">
+        {%- if section.settings.enable_filters and collection.filters.size > 0 -%}
+          <aside class="plp__side" id="FilterDrawer" data-filter-drawer>
+            <div class="plp__side-head">
+              <span>Filters</span>
+              <button type="button" class="header__icon" aria-label="Close filters" data-filter-close>{% render 'icon', name: 'close' %}</button>
+            </div>
+            {% render 'facets', results: collection, sort_by: sort_by, url: collection.url %}
+          </aside>
+        {%- endif -%}
+
+        <div class="plp__main">
+          <div class="toolbar">
+            {%- if section.settings.enable_filters and collection.filters.size > 0 -%}
+              <button type="button" class="btn btn--outline btn--sm toolbar__filter" data-filter-open>{% render 'icon', name: 'filter' %} Filter</button>
+            {%- endif -%}
+            <p class="toolbar__count">{{ collection.products_count }} products</p>
+            <label class="toolbar__sort">
+              <span>Sort by</span>
+              <span class="select select--sm">
+                <select data-sort-select>
+                  {%- for option in collection.sort_options -%}
+                    <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+                  {%- endfor -%}
+                </select>
+                {% render 'icon', name: 'chevron-down' %}
+              </span>
+            </label>
+          </div>
+
+          {%- if collection.products.size > 0 -%}
+            <div class="grid grid--products grid--plp">
+              {%- for product in collection.products -%}
+                {%- if forloop.index <= 4 -%}
+                  {% render 'product-card', product: product, lazy: false %}
+                {%- else -%}
+                  {% render 'product-card', product: product %}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            {% render 'pagination', paginate: paginate %}
+          {%- else -%}
+            <div class="empty-state">
+              {% render 'icon', name: 'leaf' %}
+              <p class="empty-state__title">No products found</p>
+              <p>Try removing some filters or explore our other categories.</p>
+              <a href="{{ collection.url }}" class="btn btn--primary">Clear filters</a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters", "default": true, "info": "Set up filters in Shopify admin > Search & Discovery app." },
+    { "type": "checkbox", "id": "show_image", "label": "Show collection image in banner", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "link_list", "id": "chips_menu", "label": "Quick category chips menu", "info": "Optional menu of sibling categories shown as chips." }
+  ]
+}
+{% endschema %}

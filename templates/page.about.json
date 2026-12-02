@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "story": {
+      "type": "image-with-text",
+      "blocks": {
+        "p1": { "type": "point", "settings": { "text": "Directly sourced from 450+ partner farmers" } },
+        "p2": { "type": "point", "settings": { "text": "Our own Gaushala for A2 milk, butter and Bilona ghee" } },
+        "p3": { "type": "point", "settings": { "text": "Traditional methods: wooden ghani, stone grinding, sun drying" } },
+        "p4": { "type": "point", "settings": { "text": "No chemicals, preservatives or artificial colours — ever" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": {
+        "reverse": false, "tinted": false, "badge_number": "2014", "badge_label": "Rooted since",
+        "eyebrow": "Welcome to Vedhashvi Natural", "heading": "Bringing back food the way it used to be",
+        "text": "<p>Our journey began with a single store and a simple promise — to make pure, natural food easy to find again. Soon after, we started our own Gaushala so families could enjoy real A2 milk and hand-churned ghee.</p><p>Today Vedhashvi Natural works with hundreds of farmers and serves families across Gujarat and India, without ever compromising on how our food is grown and made.</p>",
+        "quote": "Once upon a time, all food was natural. We're bringing it back.",
+        "button_label": "Shop our range", "button_link": "shopify://collections/all"
+      }
+    },
+    "stats": {
+      "type": "stats",
+      "blocks": {
+        "s1": { "type": "stat", "settings": { "icon": "leaf", "number": 12, "suffix": "+", "label": "Years of purity" } },
+        "s2": { "type": "stat", "settings": { "icon": "heart", "number": 100000, "suffix": "+", "label": "Happy customers" } },
+        "s3": { "type": "stat", "settings": { "icon": "sprout", "number": 450, "suffix": "+", "label": "Partner farmers" } },
+        "s4": { "type": "stat", "settings": { "icon": "store", "number": 14, "suffix": "", "label": "Stores" } },
+        "s5": { "type": "stat", "settings": { "icon": "star", "number": 1500, "suffix": "+", "label": "Products" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"],
+      "settings": { "eyebrow": "By the numbers", "heading": "Rooted in nature, proven by numbers", "text": "", "bg": "#18552B" }
+    },
+    "values": {
+      "type": "usp-bar",
+      "blocks": {
+        "v1": { "type": "item", "settings": { "icon": "sprout", "title": "Farmer first", "text": "Fair prices and long-term partnerships" } },
+        "v2": { "type": "item", "settings": { "icon": "leaf", "title": "Pure always", "text": "Nothing added, nothing hidden" } },
+        "v3": { "type": "item", "settings": { "icon": "heart", "title": "Ethical dairy", "text": "Cows cared for in our own Gaushala" } },
+        "v4": { "type": "item", "settings": { "icon": "shield", "title": "Tested & trusted", "text": "Every batch quality-checked" } }
+      },
+      "block_order": ["v1", "v2", "v3", "v4"],
+      "settings": { "bg": "#FCECD9" }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "stars": 5, "text": "The A2 ghee smells exactly like what my grandmother made at home.", "name": "Priya Shah", "location": "Ahmedabad" } },
+        "r2": { "type": "review", "settings": { "stars": 5, "text": "Switched our whole kitchen to their cold-pressed oils. You can taste the difference.", "name": "Rohan Mehta", "location": "Gandhinagar" } }
+      },
+      "block_order": ["r1", "r2"],
+      "settings": { "eyebrow": "Testimonials", "heading": "What families say", "rating": "4.8", "count": "5,000+", "distribution": "78,15,4,2,1" }
+    }
+  },
+  "order": ["main", "story", "stats", "values", "reviews"]
+}

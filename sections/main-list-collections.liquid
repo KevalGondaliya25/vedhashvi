@@ -1,0 +1,35 @@
+<div class="page-banner">
+  <div class="container page-banner__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> {% render 'icon', name: 'chevron-right' %} <span>Shop</span></nav>
+    <h1 class="page-banner__title">{{ section.settings.title }}</h1>
+  </div>
+</div>
+<section class="section section--top-sm">
+  <div class="container">
+    <div class="coll-grid">
+      {%- for c in collections -%}
+        {%- if c.handle == 'frontpage' -%}{%- continue -%}{%- endif -%}
+        <a href="{{ c.url }}" class="coll-card">
+          <span class="coll-card__media">
+            {%- if c.featured_image -%}
+              {{ c.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 990px) 25vw, 50vw', alt: c.title }}
+            {%- else -%}
+              {% render 'icon', name: 'leaf' %}
+            {%- endif -%}
+          </span>
+          <span class="coll-card__body">
+            <span class="coll-card__title">{{ c.title }}</span>
+            <span class="coll-card__count">{{ c.products_count }} products {% render 'icon', name: 'arrow-right' %}</span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "Shop all categories" } ]
+}
+{% endschema %}

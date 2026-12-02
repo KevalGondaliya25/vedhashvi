@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "cta": {
+      "type": "franchise",
+      "blocks": {
+        "f1": { "type": "benefit", "settings": { "title": "Low investment", "text": "Start with a compact format" } },
+        "f2": { "type": "benefit", "settings": { "title": "Less floor space", "text": "From 300 sq. ft." } },
+        "f3": { "type": "benefit", "settings": { "title": "High returns & margins", "text": "Healthy, repeat-purchase categories" } },
+        "f4": { "type": "benefit", "settings": { "title": "Wide range of products", "text": "1,500+ trusted natural products" } },
+        "f5": { "type": "benefit", "settings": { "title": "Healthy products", "text": "A business you can be proud of" } },
+        "f6": { "type": "benefit", "settings": { "title": "End-to-end support", "text": "Setup, training, supply & marketing" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "settings": { "bg": "#0F3A1C", "eyebrow": "Franchise opportunity", "heading": "Be a hand that spreads purity", "text": "<p>Join a growing family of Vedhashvi Natural stores bringing honest food to every neighbourhood.</p>", "button_label": "Apply below", "button_link": "#FranchiseForm" }
+    },
+    "form": { "type": "contact-form", "settings": { "eyebrow": "Apply now", "heading": "Franchise enquiry", "text": "<p>Share a few details and our franchise team will call you within 48 hours.</p>", "form_tag": "Franchise enquiry", "show_city": true, "button_label": "Submit enquiry", "success": "Thank you! Our franchise team will contact you soon." } }
+  },
+  "order": ["main", "cta", "form"]
+}

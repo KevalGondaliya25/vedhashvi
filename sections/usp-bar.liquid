@@ -1,0 +1,37 @@
+<section class="usp" style="--usp-bg: {{ section.settings.bg }};">
+  <div class="container usp__grid">
+    {%- for block in section.blocks -%}
+      <div class="usp__item" {{ block.shopify_attributes }}>
+        <span class="usp__icon">{% render 'icon', name: block.settings.icon %}</span>
+        <div>
+          <p class="usp__title">{{ block.settings.title }}</p>
+          <p class="usp__text">{{ block.settings.text }}</p>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "settings": [ { "type": "color", "id": "bg", "label": "Background", "default": "#FCECD9" } ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Badge",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "leaf", "label": "Leaf" }, { "value": "truck", "label": "Truck" }, { "value": "shield", "label": "Shield" },
+          { "value": "sprout", "label": "Sprout" }, { "value": "clock", "label": "Clock" }, { "value": "gift", "label": "Gift" },
+          { "value": "percent", "label": "Percent" }, { "value": "heart", "label": "Heart" }, { "value": "store", "label": "Store" }
+        ], "default": "leaf" },
+        { "type": "text", "id": "title", "label": "Title", "default": "100% Natural" },
+        { "type": "text", "id": "text", "label": "Text", "default": "No chemicals, no preservatives" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Trust badges", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" } ] } ]
+}
+{% endschema %}

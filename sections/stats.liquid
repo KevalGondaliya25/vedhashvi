@@ -1,0 +1,58 @@
+{%- liquid
+  assign type = 'vn_stat'
+  assign use_mo = false
+  if section.settings.source != 'blocks' and shop.metaobjects[type].values.size > 0
+    assign use_mo = true
+    capture h
+      render 'mo-order', type: type
+    endcapture
+    assign handles = h | strip | split: ','
+  endif
+-%}
+<section class="section stats" style="--stats-bg: {{ section.settings.bg }};">
+  <div class="container">
+    {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, align: 'center' %}
+    <div class="stats__grid">
+      {%- if use_mo -%}
+        {%- for hd in handles -%}
+          {%- assign e = shop.metaobjects[type][hd] -%}
+          {% render 'stat-item', icon: e.icon.value, number: e.number.value, suffix: e.suffix.value, label: e.label.value %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {% render 'stat-item', icon: block.settings.icon, number: block.settings.number, suffix: block.settings.suffix, label: block.settings.label, attrs: block.shopify_attributes %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stats counter",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Content source", "options": [ { "value": "auto", "label": "Metaobjects if available, else blocks" }, { "value": "blocks", "label": "Blocks below only" } ], "default": "auto", "info": "Manage entries in Shopify Admin → Content → Metaobjects → Impact stat." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Our impact" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Inspired by nature, trusted by you" },
+    { "type": "text", "id": "text", "label": "Subheading" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#18552B" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "heart", "label": "Heart" }, { "value": "sprout", "label": "Sprout" }, { "value": "leaf", "label": "Leaf" },
+          { "value": "store", "label": "Store" }, { "value": "truck", "label": "Truck" }, { "value": "star", "label": "Star" }
+        ], "default": "heart" },
+        { "type": "number", "id": "number", "label": "Number", "default": 100000 },
+        { "type": "text", "id": "suffix", "label": "Suffix", "default": "+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Happy customers" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Stats counter", "blocks": [ { "type": "stat" }, { "type": "stat" }, { "type": "stat" }, { "type": "stat" } ] } ]
+}
+{% endschema %}
